@@ -7,6 +7,7 @@
 --gt:rgba(116,196,151,.12);--gb:rgba(116,196,151,.34);--rt:rgba(232,132,140,.12);--rb:rgba(232,132,140,.34);--yt:rgba(224,185,100,.12);--yb:rgba(224,185,100,.34);--at:rgba(167,180,224,.13);
 --rad:8px;color-scheme:dark;--sans:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:var(--sans)}
 *{box-sizing:border-box}
+html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 body{margin:0;background:var(--bg);color:var(--t);font:14px/1.5 var(--sans);font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit}
 .n,.bv,td,.cd,.mr span{font-family:var(--mono)}
@@ -87,9 +88,9 @@ tr.tr{cursor:pointer}tr.tr:hover td{background:var(--c)}
 .cd span,.cd small{color:var(--m);font-size:12px}
 .cg{background:var(--gt);border-color:var(--gb)}.cr{background:var(--rt);border-color:var(--rb)}.cy{background:var(--yt);border-color:var(--yb)}
 .wk{align-items:center;justify-content:center}
-.bars{display:flex;align-items:flex-end;gap:10px;height:170px}
+.bars{display:flex;gap:10px}
 .bars div{flex:1;min-width:0;text-align:center;font-size:12px;color:var(--m)}
-.bars b{display:block;background:var(--a);min-height:2px;border-radius:4px 4px 0 0;margin-bottom:6px}
+.bars b{display:block;width:100%;background:var(--a);min-height:2px;border-radius:4px 4px 0 0}.bars b.neg{border-radius:0 0 4px 4px}.bp{display:flex;align-items:flex-end}.bn{display:flex;align-items:flex-start}.bz{height:1px;background:var(--b)}.bars span{display:block;margin-top:8px}
 .mr{display:flex;justify-content:space-between;padding:14px 16px;border:1px solid var(--b);border-radius:11px;margin-bottom:8px;background:var(--p)}
 .hw{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px 6px}
 .hm{display:grid;grid-template-rows:auto;font-size:11px;overflow:visible;color:var(--m);line-height:1}
@@ -97,13 +98,15 @@ tr.tr{cursor:pointer}tr.tr:hover td{background:var(--c)}
 .heat{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:3px}
 .heat i{border-radius:3px;background:var(--c);aspect-ratio:1}
 .hl{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--m);flex-wrap:wrap}.hl i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
-#md,#cf,#lb{position:fixed;inset:0;background:rgba(6,7,9,.78);display:none;overflow:auto;z-index:9;padding:30px 12px}
+html:has(#md[style*="flex"]),html:has(#cf[style*="flex"]),html:has(#lb[style*="grid"]){overflow:hidden}
+#md,#cf,#lb{position:fixed;overscroll-behavior:contain;inset:0;background:rgba(6,7,9,.78);display:none;overflow:auto;z-index:9;padding:30px 12px}
 #cf{z-index:10}#lb{z-index:11;cursor:zoom-out;place-items:center}
 #lb{overflow:hidden;padding:0;background:rgba(6,7,9,.92)}#lb img{width:94vw;height:86vh;object-fit:contain;border-radius:8px;cursor:grab;transition:transform .08s;user-select:none}#lb img.dr{cursor:grabbing;transition:none}
 .lbn{position:fixed;top:50%;transform:translateY(-50%);font-size:34px;color:var(--t);background:rgba(23,24,27,.8);border:1px solid var(--b);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;line-height:1}.lbn.l{left:18px}.lbn.r{right:18px}
 .lbc,.lbh{position:fixed;font-size:12px;color:var(--m);background:rgba(23,24,27,.8);padding:5px 10px;border-radius:7px}.lbc{top:16px;left:50%;transform:translateX(-50%)}.lbh{bottom:16px;left:50%;transform:translateX(-50%)}.lbx{position:fixed;top:14px;right:18px;font-size:22px;color:var(--t);cursor:pointer;padding:4px 10px}
 .mod{background:var(--p);border:1px solid var(--b);border-radius:16px;width:470px;max-width:100%;padding:24px;margin:auto;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.mod.wide{width:760px}.mod.sm{width:360px}
+.mod.wide{width:760px}.mod.tm{width:880px}.tm2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.tm2>div>label:first-child{margin-top:12px}.tm2 textarea{min-height:96px}
+@media(max-width:900px){.tm2{grid-template-columns:1fr}}.mod.sm{width:360px}
 .mod label,.fl{display:block;margin:14px 0 6px;font-size:12px;color:var(--m)}
 .mod input,.mod select,.mod textarea,.inp{width:100%;background:var(--c);border:1px solid var(--b);border-radius:var(--rad);padding:10px 12px}
 input:focus,textarea:focus,select:focus{outline:1px solid var(--a)}
@@ -154,7 +157,7 @@ select.sb{padding-right:28px}
 .mr.ck{cursor:pointer}.mr.ck:hover{filter:brightness(1.15)}.car{display:inline-block;margin-right:10px;color:var(--m);transition:transform .2s}.car.o{transform:rotate(90deg)}.mx{margin:4px 0 18px}.mx .mr,.mx .mx{margin-left:26px}
 .fbar{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 0;margin-top:-12px;box-shadow:0 1px 0 transparent;transition:box-shadow .2s}.fbar.st{box-shadow:0 1px 0 var(--b)}
 #wbar{display:none}.app #wbar{display:flex;position:fixed;top:0;left:0;right:0;height:32px;z-index:30;justify-content:flex-end;align-items:center;gap:2px;padding-right:6px}#wbar a{width:42px;height:28px;display:grid;place-items:center;color:var(--m);border-radius:6px;cursor:pointer}#wbar a:hover{background:var(--h);color:var(--t)}#wbar a.cl:hover{background:#c4434e;color:#fff}
-.app main{padding-top:48px}.app aside{padding-top:38px}.app .fbar{top:32px}
+.app main{padding-top:48px}.app aside{padding-top:38px}.app .fbar{top:32px}.app .fbar.pin::before{content:'';position:absolute;left:-40px;right:-40px;bottom:100%;height:33px;background:var(--bg);pointer-events:none}
 .tci{padding:14px;display:flex;flex-direction:column;gap:10px}
 .tci .nt{margin:0}
 .pgr{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:-4px;font-size:13px;color:var(--m)}.ib:disabled{opacity:.35;cursor:default}
@@ -319,8 +322,8 @@ const ts=l.filter(t=>t.close.slice(0,10)==`${y}-${z2(m+1)}-${z2(d)}`),s=ts.reduc
 h+=`<div class="cd ${ab?'cy':tone(s,ts.length)}"><span>${d}</span>${ts.length?`<div><b class="${ab?'y':K(s)}">${P(s)}</b><br><small>${ts.length} trade${ts.length>1?'s':''}</small></div>`:''}</div>`}
 h+=`<div class="cd wk ${tone(ws,wc)}">${wc?`<b class="${K(ws)}">${P(ws)}</b>`:'<span>–</span>'}</div>`}
 h+='</div><h3>Monthly performance</h3>';
-const yl=l.filter(t=>+t.close.slice(0,4)==y),v=MS.map((_,i)=>yl.filter(t=>+t.close.slice(5,7)-1==i).reduce((a,t)=>a+G(t),0)),mx=Math.max(1,...v.map(Math.abs)),yt=v.reduce((a,b)=>a+b,0);
-h+=`<div class="card"><div class="row" style="margin-bottom:12px"><b>${y}</b><b class="n ${K(yt)}">${P(yt)}</b></div><div class="bars">${v.map((s,i)=>`<div><b style="height:${Math.abs(s)/mx*130}px;${s<0?'background:var(--r)':''}" title="${P(s)}"></b>${MS[i]}</div>`).join('')}</div></div>`;
+const yl=l.filter(t=>+t.close.slice(0,4)==y),v=MS.map((_,i)=>yl.filter(t=>+t.close.slice(5,7)-1==i).reduce((a,t)=>a+G(t),0)),yt=v.reduce((a,b)=>a+b,0),mp=Math.max(0,...v),mn=Math.max(0,...v.map(x=>-x)),BH=150,ph=mp+mn?BH*mp/(mp+mn):BH,nh=BH-ph,sc=(mp+mn)||1;
+h+=`<div class="card"><div class="row" style="margin-bottom:12px"><b>${y}</b><b class="n ${K(yt)}">${P(yt)}</b></div><div class="bars">${v.map((s,i)=>`<div><div class="bp" style="height:${ph}px">${s>0?`<b data-tip="${MS[i]} ${y}: ${P(s)}" style="height:${s/sc*BH}px"></b>`:''}</div><div class="bz"></div><div class="bn" style="height:${nh}px">${s<0?`<b class="neg" data-tip="${MS[i]} ${y}: ${P(s)}" style="height:${-s/sc*BH}px"></b>`:''}</div><span>${MS[i]}</span></div>`).join('')}</div></div>`;
 h+='<h3>Monthly results</h3>'+(agg(l,t=>t.close.slice(0,7)).map(([k,x])=>rr(lbl(new Date(+k.slice(0,4),+k.slice(5)-1,1)),x,'m'+k,goRev('mo',+k.slice(0,4),+k.slice(5)-1))).join('')||'<div class="empty">No trades yet</div>');
 h+='<h3>Quarterly results</h3>'+agg(l,t=>t.close.slice(0,4)+' Q'+(Math.floor((+t.close.slice(5,7)-1)/3)+1)).map(([k,x])=>rr(k,x,'q'+k,goRev('q',+k.slice(0,4),(+k.slice(-1)-1)*3))).join('');
 h+='<h3>Yearly results</h3>'+agg(l,t=>t.close.slice(0,4)).map(([k,x])=>rr(k,x,'y'+k,goRev('y',+k,0))).join('');return h}
@@ -475,16 +478,16 @@ function tpSet(id,part,x){let [hh,mm]=($('#'+id).value||'00:00').split(':');if(p
 function openM(id){const t=id?S.trades.find(x=>x.id==id):null,n=new Date(),d=ds(n),tm=`${z2(n.getHours())}:${z2(n.getMinutes())}`;
 if(t){t.shots=t.shots||[];TF={edit:id,rt:1,dir:t.dir,res:t.res,asset:t.asset,model:t.model||'',cat:t.cat||'',shots:t.shots}}else TF={dir:'Long',res:'Win',asset:S.assets[0]||'',model:'',cat:'',shots:[]};Z.m=TF.shots;
 const od=t?t.open.slice(0,10):d,ot=t?t.open.slice(11,16):tm,cd=t?t.close.slice(0,10):d,ct=t?t.close.slice(11,16):tm;
-mo_(`<div class="row"><b style="font-size:16px">${t?'Edit trade':'New trade'}</b><a class="x" onclick="cancelM()">✕</a></div><label>Asset</label>${ddH('asset')}
+mo_(`<div class="row"><b style="font-size:16px">${t?'Edit trade':'New trade'}</b><a class="x" onclick="cancelM()">✕</a></div><div class="tm2"><div><label>Asset</label>${ddH('asset')}
 <label>Open</label><div class="g2">${dpH('f_od',od)}${tpH('f_ot',ot)}</div>
 <label>Close</label><div class="g2">${dpH('f_cd',cd)}${tpH('f_ct',ct)}</div>
 <label>Direction</label>${seg('dir',[['Long','W'],['Short','S']])}<label>Result</label>${seg('res',[['Win','W'],['Loss','L'],['BE','B']])}
-<label id="f_rrl">${rrLbl(TF.res)}</label><input id="f_rr" type="number" step="0.1" value="${t?rrOf(t):1}" oninput="TF.rt=1">
-<label>Entry model</label>${ddH('model')}<label>Plan category</label>${ddH('cat')}
+<label id="f_rrl">${rrLbl(TF.res)}</label><input id="f_rr" type="number" step="0.1" value="${t?rrOf(t):1}" oninput="TF.rt=1"></div>
+<div><label>Entry model</label>${ddH('model')}<label>Plan category</label>${ddH('cat')}
 <label>Screenshots</label>${shotH('m')}
-<label>Description</label><textarea id="f_nt" rows="3" style="background:var(--c)" placeholder="Why did you take it? What was the logic? How did you manage it?">${t?E(t.note||''):''}</textarea>
+<label>Description</label><textarea id="f_nt" rows="3" style="background:var(--c)" placeholder="Why did you take it? What was the logic? How did you manage it?">${t?E(t.note||''):''}</textarea></div></div>
 <div class="err" id="err"></div>
-<div class="g2" style="margin-top:12px"><button class="sb" onclick="cancelM()">Cancel</button><button class="btn" onclick="at()">${t?'Save changes':'Add trade'}</button></div>`);['asset','model','cat'].forEach(ddR)}
+<div class="g2" style="margin-top:12px"><button class="sb" onclick="cancelM()">Cancel</button><button class="btn" onclick="at()">${t?'Save changes':'Add trade'}</button></div>`,'tm');['asset','model','cat'].forEach(ddR)}
 const rrLbl=r=>r=='Win'?'Profit in R (RR)':r=='Loss'?'Loss in R':'Result in R · e.g. −0.3 or +0.2';
 const rrOf=t=>{const g=G(t);return t.res=='BE'?g:Math.abs(g)};
 function cancelM(){if(!TF.edit)(TF.shots||[]).forEach(idel);const e=TF.edit;cm();if(e)openT(e)}
@@ -508,11 +511,11 @@ function rs(i){const f=i.files[0];if(!f)return;f.text().then(async x=>{try{const
 function R(){$('#nav').innerHTML=TABS.map(([k,n])=>`<a class="${tab==k?'on':''}" onclick="tab='${k}';BE=null;R();scrollTo(0,0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg><span>${n}</span></a>`).join('');if(tab!='journal'||!['mo','q','y'].includes(sub))delete Z.p;$('#v').innerHTML={dash:D,journal:J,bt:B}[tab]();hyd();if(tab=='bt'&&BE)mcRun()}
 document.addEventListener('mouseover',e=>{if(e.target.closest&&e.target.closest('.cw'))return;const el=e.target.closest&&e.target.closest('[title],[data-tip],[data-tiph]'),tp=$('#tip');if(!el){tp.style.display='none';return}if(el.title){el.dataset.tip=el.title;el.removeAttribute('title')}if(el.dataset.tiph)tp.innerHTML=el.dataset.tiph;else tp.textContent=el.dataset.tip;tp.style.display='block'});
 document.addEventListener('mousemove',e=>{const tp=$('#tip');if(tp.style.display!='block')return;const w=tp.offsetWidth,hh=tp.offsetHeight;tp.style.left=Math.min(innerWidth-w-8,e.clientX+12)+'px';tp.style.top=(e.clientY-hh-12<4?e.clientY+16:e.clientY-hh-12)+'px'});
-addEventListener('scroll',()=>{const f=$('.fbar');if(f)f.classList.toggle('st',f.getBoundingClientRect().top<=(TA?32:0)&&scrollY>150)},{passive:true});
+addEventListener('scroll',()=>{const f=$('.fbar');if(!f)return;const p=f.getBoundingClientRect().top<=(TA?32:0)+0.5&&scrollY>0;f.classList.toggle('pin',p);f.classList.toggle('st',p&&scrollY>150)},{passive:true});
 /* ---------- desktop app (Tauri): own window bar, F11 full screen ---------- */
 if(TA){document.body.classList.add('app');window.TW=TA.window.getCurrentWindow();
 const ic=d=>`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${d}</svg>`;
-$('#wbar').innerHTML=`<a title="Minimize" onclick="TW.minimize()">${ic('<path d="M5 12h14"/>')}</a><a title="Maximize · F11 for full screen" onclick="TW.toggleMaximize()">${ic('<rect x="5" y="5" width="14" height="14" rx="2"/>')}</a><a class="cl" title="Close" onclick="TW.close()">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</a>`;
+$('#wbar').innerHTML=`<a onclick="TW.minimize()">${ic('<path d="M5 12h14"/>')}</a><a onclick="TW.toggleMaximize()">${ic('<rect x="5" y="5" width="14" height="14" rx="2"/>')}</a><a class="cl" onclick="TW.close()">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</a>`;
 document.addEventListener('keydown',async e=>{if(e.key=='F11'){e.preventDefault();try{TW.setFullscreen(!(await TW.isFullscreen()))}catch(_){}}})}
 R();
 </script></body></html>
