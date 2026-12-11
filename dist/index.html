@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trading Journal<i class="sep">·</i>USPIK</title>
+<title>Trading Journal · USPIK</title><link rel="icon" href="icon.png">
 <style>
 :root{--bg:#101113;--p:#17181b;--c:#1d1e22;--h:#26282d;--b:#2b2d33;--t:#e7e5e0;--m:#8d8b87;--g:#74c497;--r:#e8848c;--y:#e0b964;--a:#a7b4e0;
---gt:rgba(116,196,151,.12);--gb:rgba(116,196,151,.34);--rt:rgba(232,132,140,.12);--rb:rgba(232,132,140,.34);--yt:rgba(224,185,100,.12);--yb:rgba(224,185,100,.34);--at:rgba(167,180,224,.13);
+--gt:rgba(116,196,151,.12);--gb:rgba(116,196,151,.34);--rt:rgba(232,132,140,.12);--rb:rgba(232,132,140,.34);--yt:rgba(224,185,100,.12);--bl:#7fc4ec;--blt:rgba(127,196,236,.13);--yb:rgba(224,185,100,.34);--at:rgba(167,180,224,.13);
 --rad:8px;color-scheme:dark;--sans:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--mono:var(--sans)}
 *{box-sizing:border-box}
 .sep{font-style:normal;margin:0 .45em}
@@ -40,6 +40,7 @@ h1{font-size:24px;font-weight:600;margin:0 0 4px}h2{font-size:18px;font-weight:6
 .ib:hover,.sb:hover{background:var(--h)}
 .sb.sm{padding:3px 10px;font-size:13px}
 .sb.dg{color:var(--r);border-color:var(--rb);background:var(--rt)}
+.mb{box-sizing:border-box;height:42px;min-width:128px;padding:0 18px;font-size:14px;font-weight:600;border:1px solid transparent}.sb.mb{border-color:var(--b)}.sb.dg.mb{border-color:var(--rb)}
 .tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;display:inline-flex;gap:2px;border-radius:var(--rad);padding:3px;margin:22px 0;background:var(--p)}
 .tabs a{white-space:nowrap;padding:7px 14px;color:var(--m);cursor:pointer;border-radius:6px}.tabs a.on{background:var(--h);color:var(--t)}
 .card{background:var(--p);border:1px solid var(--b);border-radius:14px;padding:20px;margin-bottom:16px}
@@ -66,10 +67,12 @@ h4{font-size:12px;font-weight:600;color:var(--m);margin:0 0 8px;letter-spacing:.
 .tile{background:var(--p);border:1px solid var(--b);border-radius:11px;padding:11px 13px;min-width:0;container-type:inline-size}
 .tile .bv{font-size:min(18px,24cqw);white-space:nowrap;line-height:1.45}.tile .lb{margin-bottom:2px;font-size:11.5px}
 .dt .bv{font-size:15px;font-family:var(--sans)}
-[title],[data-tip]{cursor:help}.heat i{cursor:default}
+.heat i{cursor:default}
+.tht{padding:6px 14px 6px 12px!important;width:80px}th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}tr.tr .chip{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}.th{position:relative;display:block;width:80px;height:45px;border-radius:6px;overflow:hidden;background:var(--c);border:1px solid var(--b)}.th img{width:100%;height:100%;object-fit:cover;display:block}.th i{position:absolute;right:3px;bottom:3px;font-style:normal;font-size:10px;font-weight:600;line-height:1;padding:2px 4px;border-radius:4px;background:rgba(0,0,0,.65);color:#fff}
+body{-webkit-user-select:none;user-select:none;cursor:default}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;cursor:text}
 .kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--b)}.kv:last-child{border:0}.kv b{font-family:var(--mono);font-weight:600}
 table{width:100%;border-collapse:collapse}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--b);white-space:nowrap}
+th,td{padding:12px 12px;text-align:left;border-bottom:1px solid var(--b);white-space:nowrap}
 tr:last-child td{border-bottom:0}
 th{font-size:12px;color:var(--m);font-weight:500;font-family:var(--sans)}td{font-size:13px}
 table.gt{table-layout:fixed;min-width:640px}table.gt td:first-child{overflow:hidden;text-overflow:ellipsis}
@@ -80,14 +83,14 @@ tr.tr{cursor:pointer}tr.tr:hover td{background:var(--c)}
 .chip{--cc:#b9a3e3;display:inline-block;padding:2px 9px;border-radius:6px;font-size:12px;font-weight:600;font-family:var(--sans);color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,transparent);border:1px solid color-mix(in srgb,var(--cc) 30%,transparent)}
 .cdot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--cc);margin-right:10px;vertical-align:-1px;cursor:pointer;box-shadow:0 0 0 2px var(--c),0 0 0 3px transparent}.cdot:hover{box-shadow:0 0 0 2px var(--c),0 0 0 3px var(--m)}
 .sw{display:flex;flex-wrap:wrap;gap:7px;padding:4px 12px 12px 34px}.sw b{width:20px;height:20px;border-radius:50%;cursor:pointer;box-shadow:0 0 0 2px var(--c)}.sw b:hover,.sw b.on{box-shadow:0 0 0 2px var(--c),0 0 0 4px var(--t)}
-.pill{padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
-.W{color:var(--g);background:var(--gt)}.L,.S{color:var(--r);background:var(--rt)}.B{color:var(--y);background:var(--yt)}
+.pill{padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600;white-space:nowrap}.tc .n{white-space:nowrap}
+.W{color:var(--g);background:var(--gt)}.L,.S{color:var(--r);background:var(--rt)}.B{color:var(--y);background:var(--yt)}.O{color:var(--bl);background:var(--blt)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 96px;gap:6px;margin-top:16px}
 .cal>i{font-style:normal;text-align:center;font-size:12px;color:var(--m);padding:6px}
 .cd{min-width:0;overflow:hidden;min-height:88px;background:var(--p);border:1px solid var(--b);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between}
-.cd span,.cd small{color:var(--m);font-size:12px}
+.cd span,.cd small{color:var(--m);font-size:12px}.cdk{cursor:pointer;transition:border-color .15s}.cd.cdk:hover{border-color:#5a5d66}
 .cg{background:var(--gt);border-color:var(--gb)}.cr{background:var(--rt);border-color:var(--rb)}.cy{background:var(--yt);border-color:var(--yb)}
-.wk{align-items:center;justify-content:center}
+.wk{align-items:center;justify-content:center}.wk>div{text-align:center}
 .bars{display:flex;gap:10px}
 .bars div{flex:1;min-width:0;text-align:center;font-size:12px;color:var(--m)}
 .bars b{display:block;width:100%;background:var(--a);min-height:2px;border-radius:4px 4px 0 0}.bars b.neg{border-radius:0 0 4px 4px}.bp{display:flex;align-items:flex-end}.bn{display:flex;align-items:flex-start}.bz{height:1px;background:var(--b)}.bars span{display:block;margin-top:8px}
@@ -112,9 +115,10 @@ html:has(#md[style*="flex"]),html:has(#cf[style*="flex"]),html:has(#lb[style*="g
 input:focus,textarea:focus,select:focus{outline:1px solid var(--a)}
 .row.fl{display:flex}
 .x{cursor:pointer;color:var(--m);font-size:16px;padding:2px 6px}.x:hover{color:var(--r)}
+.lk{cursor:pointer;color:var(--m);padding:2px 6px;transition:color .15s}.lk:hover{color:var(--t)}
 .seg{display:flex;background:var(--c);border-radius:var(--rad);padding:3px;gap:3px}
 .seg button{flex:1;padding:8px;cursor:pointer;font-weight:600;background:none;border:0;border-radius:6px;color:var(--m)}
-.seg button.on.W{color:var(--g);background:var(--gt)}.seg button.on.S,.seg button.on.L{color:var(--r);background:var(--rt)}.seg button.on.B{color:var(--y);background:var(--yt)}
+.seg button.on.W{color:var(--g);background:var(--gt)}.seg button.on.S,.seg button.on.L{color:var(--r);background:var(--rt)}.seg button.on.B{color:var(--y);background:var(--yt)}.seg button.on.O{color:var(--bl);background:var(--blt)}.bl{color:var(--bl)}
 .dd{position:relative}
 .ddb{display:flex;justify-content:space-between;background:var(--c);border:1px solid var(--b);border-radius:var(--rad);padding:10px 12px;cursor:pointer}
 .ddm{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--c);border:1px solid var(--b);border-radius:10px;z-index:5;max-height:260px;overflow:auto;box-shadow:0 16px 40px rgba(0,0,0,.55)}
@@ -142,23 +146,25 @@ select.sb{padding-right:28px}
 .sh a{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;padding:0 7px;cursor:pointer;font-size:13px}
 .drop{aspect-ratio:16/10;border:1px dashed #44474f;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--m);cursor:pointer;text-align:center;font-size:13px}
 .drop:hover,.drop.ov{border-color:var(--a);color:var(--a)}
-.drop small{font-size:11px;opacity:.8}
-.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.drop small{font-size:11px;opacity:.8}.ph span{text-align:center;line-height:1.4}.ph small{display:block;font-size:11px;opacity:.8}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.mod.dayw{width:820px}.dayG .tg{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .tc{background:var(--p);border:1px solid var(--b);border-radius:14px;overflow:hidden;cursor:pointer}
 .tc:hover{border-color:#3a3d45}
 .tc img,.ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--c)}
 .tc .im{overflow:hidden}.tc .im img{transform:scale(1.4);transition:transform .35s ease}.tc:hover .im img{transform:scale(1.6)}
 .sh img{transform:scale(1.35);transition:transform .3s}.sh:hover img{transform:scale(1.55)}
 .ph{display:grid;place-items:center;color:var(--m);font-size:12px}
-.rv{margin-left:16px;font-size:12px;font-weight:500;color:var(--a);cursor:pointer;transition:color .15s,letter-spacing .15s}.rv:hover{color:#d3dbf5;letter-spacing:.02em}
-.ins{padding:16px 18px;margin-bottom:12px}
-.tpk{display:flex;flex-wrap:wrap;gap:6px}.tpk a b{font-weight:600}.tpk a{padding:5px 10px;border-radius:7px;border:1px solid var(--b);background:var(--c);font-size:12px;cursor:pointer;opacity:.75}.tpk a:hover{opacity:1}.tpk a.on{opacity:1;border-color:var(--a);background:var(--at)}
+.rv{margin-left:16px;font-size:13px;font-weight:500;color:var(--a);cursor:pointer;transition:color .15s,letter-spacing .15s}.rv:hover{color:#d3dbf5;letter-spacing:.02em}
+.ins{padding:20px 22px;margin-bottom:14px}
+.tpk{display:flex;flex-wrap:wrap;gap:8px}.ins .tpm{font-size:12px;color:var(--m);margin:22px 0 10px;padding:0}.ins .fl+.tpm{margin-top:6px}.tpk a b{font-weight:600}.tpk a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:7px;border:1px solid var(--b);background:var(--c);font-size:13px;cursor:pointer;opacity:.75}.tpk a:hover{opacity:1}.tpk a.on{opacity:1;border-color:var(--a);background:var(--at)}
 .lt{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}.ltc{border:1px solid var(--b);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--c)}.ltc:hover{border-color:#3a3d45}.ltc img,.ltc .ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.ltc .ph{display:grid;place-items:center}.ltc .im{overflow:hidden}.ltc .im img{transform:scale(1.4)}
 .mr.ck{cursor:pointer}.mr.ck:hover{filter:brightness(1.15)}.car{display:inline-block;margin-right:10px;color:var(--m);transition:transform .2s}.car.o{transform:rotate(90deg)}.mx{margin:4px 0 18px}.mx .mr,.mx .mx{margin-left:26px}
 .fbar{position:sticky;top:0;z-index:4;background:var(--bg);padding:12px 0;margin-top:-12px;box-shadow:0 1px 0 transparent;transition:box-shadow .2s}.fbar.st{box-shadow:0 1px 0 var(--b)}
 #wbar{display:none}.app #wbar{display:flex;position:fixed;top:0;left:0;right:0;height:32px;z-index:30;justify-content:flex-end;align-items:center;gap:2px;padding-right:6px}#wbar a{width:42px;height:28px;display:grid;place-items:center;color:var(--m);border-radius:6px;cursor:pointer}#wbar a:hover{background:var(--h);color:var(--t)}#wbar a.cl:hover{background:#c4434e;color:#fff}
 .app main{padding-top:48px}.app aside{padding-top:38px}.app .fbar{top:32px}.app .fbar.pin::before{content:'';position:absolute;left:-40px;right:-40px;bottom:100%;height:33px;background:var(--bg);pointer-events:none}
-.tci{padding:14px;display:flex;flex-direction:column;gap:10px}
+.tno{font-size:12px;font-weight:600;color:var(--m);font-variant-numeric:tabular-nums}
+.aitile{display:flex;align-items:center}.sb.ai{width:100%;padding:11px 12px;color:var(--a);border-color:rgba(167,180,224,.3);background:var(--at);font-weight:600;transition:background .15s,border-color .15s}.sb.ai:hover{background:rgba(167,180,224,.22);border-color:rgba(167,180,224,.5)}
+.tci{padding:16px;display:flex;flex-direction:column;gap:14px}
 .tci .nt{margin:0}
 .pgr{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:-4px;font-size:13px;color:var(--m)}.ib:disabled{opacity:.35;cursor:default}
 .ft{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.ft a{padding:6px 12px;border-radius:7px;background:var(--p);border:1px solid var(--b);color:var(--m);cursor:pointer;font-size:13px}.ft a:hover{color:var(--t)}.ft a.on{background:var(--h);color:var(--t);border-color:#3a3d45}.ft a i{font-style:normal;opacity:.6;margin-left:6px}.ft a.off{opacity:.4;pointer-events:none}
@@ -210,16 +216,16 @@ function hyd(){document.querySelectorAll('img[data-k]:not([src])').forEach(async
 function shrink(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1920/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.88))};im.onerror=rej;im.src=fr.result};fr.onerror=rej;fr.readAsDataURL(f)})}
 async function addFiles(fs,z){const A=Z[z];if(!A)return;for(const f of [...fs]){if(!f||!f.type.startsWith('image'))continue;try{const k='img'+Date.now()+Math.random().toString(36).slice(2,7);await iput(k,await shrink(f));A.push(k)}catch(e){}}sv();drawZ(z)}
 function rmShot(k,z){const A=Z[z],i=A.indexOf(k);if(i>-1)A.splice(i,1);idel(k);sv();drawZ(z)}
-const shotH=z=>`<div class="shots" id="z_${z}">${Z[z].map(k=>`<div class="sh"><img data-k="${k}" onclick="lbx('${k}','${z}')"><a title="Remove screenshot" onclick="rmShot('${k}','${z}')">✕</a></div>`).join('')}<div class="drop" onclick="$('#f_${z}').click()" ondragover="event.preventDefault();this.classList.add('ov')" ondragleave="this.classList.remove('ov')" ondrop="event.preventDefault();addFiles(event.dataTransfer.files,'${z}')">+ Add screenshot<small>Click, drop or Ctrl+V</small></div><input id="f_${z}" type="file" accept="image/*" multiple hidden onchange="addFiles(this.files,'${z}');this.value=''"></div>`;
+const shotH=z=>`<div class="shots" id="z_${z}">${Z[z].map(k=>`<div class="sh"><img data-k="${k}" onclick="lbx('${k}','${z}')"><a title="Remove screenshot" onclick="rmShot('${k}','${z}')">✕</a></div>`).join('')}<div class="drop" onclick="$('#f_${z}').click()" ondragover="event.preventDefault();this.classList.add('ov')" ondragleave="this.classList.remove('ov')" ondrop="event.preventDefault();addFiles(event.dataTransfer.files,'${z}')">Add screenshot<small>Click, drop or Ctrl+V</small></div><input id="f_${z}" type="file" accept="image/*" multiple hidden onchange="addFiles(this.files,'${z}');this.value=''"></div>`;
 function drawZ(z){const e=$('#z_'+z);if(e){e.outerHTML=shotH(z);hyd()}}
 const LB={list:[],i:0,s:1,x:0,y:0,moved:false};
 async function lbx(k,z){LB.list=z&&Z[z]?Z[z].slice():[k];LB.i=Math.max(0,LB.list.indexOf(k));lbShow()}
 async function lbShow(){const v=await iget(LB.list[LB.i]);if(!v)return;Object.assign(LB,{s:1,x:0,y:0});const n=LB.list.length;
-$('#lb').innerHTML=`<img id="lbi" src="${v}" draggable="false" ondblclick="lbZoom(LB.s>1?1/LB.s:2.5,event)">${n>1?`<a class="lbn l" onclick="lbGo(-1)">‹</a><a class="lbn r" onclick="lbGo(1)">›</a><span class="lbc">${LB.i+1} / ${n}</span>`:''}<a class="lbx" onclick="lbClose()">✕</a><span class="lbh">Scroll to zoom<i class="sep">·</i>drag to move<i class="sep">·</i>double-click to zoom in/out<i class="sep">·</i>Esc to close</span>`;$('#lb').style.display='grid';lbT()}
+$('#lb').innerHTML=`<img id="lbi" src="${v}" draggable="false" ondblclick="lbZoom(LB.s!=1?1/LB.s:2.5,event)">${n>1?`<a class="lbn l" onclick="lbGo(-1)">‹</a><a class="lbn r" onclick="lbGo(1)">›</a><span class="lbc">${LB.i+1} / ${n}</span>`:''}<a class="lbx" onclick="lbClose()">✕</a>`;$('#lb').style.display='grid';lbT()}
 const lbT=()=>{const i=$('#lbi');if(i)i.style.transform=`translate(${LB.x}px,${LB.y}px) scale(${LB.s})`};
 const lbClose=()=>{$('#lb').style.display='none';$('#lb').innerHTML=''};
 const lbGo=d=>{LB.i=(LB.i+d+LB.list.length)%LB.list.length;lbShow()};
-function lbZoom(f,e){const s2=Math.min(8,Math.max(1,LB.s*f));if(s2==1){Object.assign(LB,{s:1,x:0,y:0});return lbT()}const mx=e.clientX-innerWidth/2,my=e.clientY-innerHeight/2;LB.x=mx-(mx-LB.x)*s2/LB.s;LB.y=my-(my-LB.y)*s2/LB.s;LB.s=s2;lbT()}
+function lbZoom(f,e){const s2=Math.min(8,Math.max(.25,LB.s*f));if(s2<=1){Object.assign(LB,{s:s2,x:0,y:0});return lbT()}const mx=e.clientX-innerWidth/2,my=e.clientY-innerHeight/2;LB.x=mx-(mx-LB.x)*s2/LB.s;LB.y=my-(my-LB.y)*s2/LB.s;LB.s=s2;lbT()}
 document.addEventListener('wheel',e=>{if($('#lb').style.display!='grid')return;e.preventDefault();lbZoom(e.deltaY<0?1.25:1/1.25,e)},{passive:false});
 document.addEventListener('mousedown',e=>{if(e.target.id!='lbi')return;e.preventDefault();LB.moved=false;const sx=e.clientX-LB.x,sy=e.clientY-LB.y,img=e.target;img.classList.add('dr');
 const mvf=ev=>{LB.moved=true;LB.x=ev.clientX-sx;LB.y=ev.clientY-sy;lbT()},up=()=>{img.classList.remove('dr');removeEventListener('mousemove',mvf);removeEventListener('mouseup',up);setTimeout(()=>LB.moved=false,0)};addEventListener('mousemove',mvf);addEventListener('mouseup',up)});
@@ -229,11 +235,13 @@ document.addEventListener('paste',e=>{const z=$('#md').style.display=='flex'?($(
 const G=t=>t.g!==undefined?t.g:t.v!==undefined?+t.v:t.res=='Win'?+t.rr:t.res=='Loss'?-1:0;
 const P=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(Math.abs(v)>=100?0:2)+'R',K=v=>v>0?'g':v<0?'r':'';
 const lbl=d=>d.toLocaleDateString('en',{month:'long',year:'numeric'});
-const fl=()=>S.trades.filter(t=>(!F.asset||t.asset==F.asset)&&(!F.model||t.model==F.model)&&(!F.cat||t.cat==F.cat)&&(!F.dir||t.dir==F.dir)&&(!F.res||t.res==F.res)).sort((a,b)=>a.close<b.close?-1:1);
-const all=()=>S.trades.slice().sort((a,b)=>a.close<b.close?-1:1);
+const isO=t=>t.res=='Open',opn=()=>S.trades.filter(isO).sort((a,b)=>a.open<b.open?-1:1);
+const fl=()=>S.trades.filter(t=>!isO(t)&&(!F.asset||t.asset==F.asset)&&(!F.model||t.model==F.model)&&(!F.cat||t.cat==F.cat)&&(!F.dir||t.dir==F.dir)&&(!F.res||t.res==F.res)).sort((a,b)=>a.close<b.close?-1:1);
+const all=()=>S.trades.filter(t=>!isO(t)).sort((a,b)=>a.close<b.close?-1:1);
 const mon=l=>{if(!l.length)return 1;const a=l[0].close,b=l[l.length-1].close;return(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7))+1};
 const parse=s=>((s||'').match(/[+-]?(\d+(\.\d*)?|\.\d+)/g)||[]).map(Number);
-const mins=t=>t.open?Math.max(0,Math.round((new Date(t.close)-new Date(t.open))/6e4)):0;
+const mins=t=>t.open?Math.max(0,Math.round(((isO(t)?new Date():new Date(t.close))-new Date(t.open))/6e4)):0;
+const pill=t=>`<span class="pill ${t.res[0]}">${isO(t)?'In progress':t.res}</span>`;
 const hm=m=>Math.floor(m/1440)+'D '+Math.floor(m%1440/60)+'H';
 let BZ=0;const isW=g=>g>BZ+1e-9,isL=g=>g<-BZ-1e-9,bzOf=b=>b.z==null?0.5:+b.z;
 const C=t=>t.res?(t.res=='Win'?1:t.res=='Loss'?-1:0):(isW(G(t))?1:isL(G(t))?-1:0),KT=t=>{const c=C(t);return c>0?'g':c<0?'r':'y'};
@@ -282,6 +290,7 @@ ${grpT('Extremes',tile('Best trade',P(s.big),K(s.big))+tile('Worst trade',P(s.wo
 ${grpT('Streaks',tile('Win streak',s.mw,'g')+tile('Loss streak',s.ml,'r'))}`;
 if(!o.nomo)h+=grpT('Monthly',tile('Trades / month',s.tm.toFixed(1))+tile('Gain / month',P(s.gm),K(s.gm)));
 if(!o.bt)h+=grpT('Direction',tile('Long win rate',s.long.wr==null?'—':s.long.wr.toFixed(0)+'%','',cnt(s.long.n,'Long Trade'))+tile('Short win rate',s.short.wr==null?'—':s.short.wr.toFixed(0)+'%','',cnt(s.short.n,'Short Trade')))+grpT('Timing',tile('Avg hold time',l.length?hm(s.hold):'—'));
+if(o.ai)h+=grpT('Export statistics',`<div class="tile aitile"><button class="sb ai" onclick="${o.ai}(this)">Export file</button></div>`);
 return h+'</div>'}
 function byKey(l,key){const f=typeof key=='function'?key:t=>t[key]||'—',m={};l.forEach(t=>{const k=f(t);(m[k]=m[k]||[]).push(t)});return Object.entries(m).map(([k,x])=>({k,x,s:st(x,1)})).sort((a,b)=>b.s.tot-a.s.tot)}
 function grp(l,key,title,head,show,order){let e=byKey(l,key);if(!e.length)return'';if(order)e.sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
@@ -295,39 +304,41 @@ let PG={};
 let SRT={k:'close',d:-1};const srt=k=>{SRT=SRT.k==k?{k,d:-SRT.d}:{k,d:-1};PG={};R()};
 const sv_=(t,k)=>k=='dir'?t.dir:k=='res'?({Win:2,BE:1,Loss:0})[t.res]:k=='open'?t.open:k=='close'?t.close:k=='held'?mins(t):G(t);
 const sh_=(k,lb)=>`<th class="so ${SRT.k==k?'on':''}" onclick="srt('${k}')">${lb} <span>${SRT.k==k?(SRT.d<0?'↓':'↑'):'↓'}</span></th>`;
-function tradesT(l,title,nopg){const num=new Map(l.map((t,i)=>[t.id,i+1])),d=[...l].sort((a,b)=>{const x=sv_(a,SRT.k),y=sv_(b,SRT.k);return(x<y?-1:x>y?1:0)*SRT.d||(a.close<b.close?1:-1)}),n=d.length,pages=nopg?1:Math.max(1,Math.ceil(n/pg)),pp=Math.min(PG[title]||0,pages-1),off=nopg?0:pp*pg,sh=nopg?d:d.slice(off,off+pg);
-const rows=sh.map((t,i)=>{const g=G(t),ns=(t.shots||[]).length;return`<tr class="tr" onclick="openT(${t.id})"><td class="m">${num.get(t.id)}</td><td>${dt(t.open)}</td><td>${dt(t.close)}</td><td class="m">${hm(mins(t))}</td><td>${atag(t.asset)}</td><td><span class="pill ${t.dir=='Long'?'W':'S'}">${t.dir}</span></td><td>${chip(t.model)}</td><td>${cchip(t.cat)}</td><td><span class="pill ${t.res[0]}">${t.res}</span></td><td class="${KT(t)}">${P(g)}</td><td class="m" style="font-size:12px">${ns?'▣ '+ns:''}</td><td><a class="x" title="Delete trade" onclick="event.stopPropagation();del(${t.id})">✕</a></td></tr>`}).join('');
+function tradesT(l,title,nopg){const num=NUM,d=[...l].sort((a,b)=>{const x=sv_(a,SRT.k),y=sv_(b,SRT.k);return(x<y?-1:x>y?1:0)*SRT.d||(a.close<b.close?1:-1)}),n=d.length,pages=nopg?1:Math.max(1,Math.ceil(n/pg)),pp=Math.min(PG[title]||0,pages-1),off=nopg?0:pp*pg,sh=nopg?d:d.slice(off,off+pg);
+const rows=sh.map((t,i)=>{const g=G(t),ns=(t.shots||[]).length;return`<tr class="tr" onclick="openT(${t.id})"><td class="m">${num.get(t.id)}</td><td>${dt(t.open)}</td><td>${dt(t.close)}</td><td class="m">${hm(mins(t))}</td><td>${atag(t.asset)}</td><td><span class="pill ${t.dir=='Long'?'W':'S'}">${t.dir}</span></td><td>${chip(t.model)}</td><td>${cchip(t.cat)}</td><td>${pill(t)}</td><td class="${KT(t)}">${P(g)}</td><td class="tht">${ns?`<span class="th"><img data-k="${t.shots[ns-1]}"></span>`:'<span class="th" style="visibility:hidden"></span>'}</td><td><a class="x" title="Delete trade" onclick="event.stopPropagation();del(${t.id})">✕</a></td></tr>`}).join('');
 const pgs=nopg?'':`<div class="m" style="font-size:12px">Rows ${[20,50,100].map(x=>`<button class="sb" style="padding:4px 9px;${pg==x?'background:var(--h);color:var(--t)':''}" onclick="pg=${x};PG={};R()">${x}</button>`).join(' ')}</div>`;
 const pager=pages>1?`<div class="pgr"><button class="ib" ${pp==0?'disabled':''} onclick="PG['${title}']=${pp-1};R()">‹</button><span>Page ${pp+1} of ${pages}</span><button class="ib" ${pp>=pages-1?'disabled':''} onclick="PG['${title}']=${pp+1};R()">›</button></div>`:'';
-return`<h3>${title}</h3><div class="row" style="margin-bottom:10px"><span class="m" style="font-size:12px">Showing ${n?off+1:0}–${off+sh.length} of ${n}<i class="sep">·</i>Click a trade to open it</span>${pgs}</div><div class="card" style="padding:0;overflow-x:auto">${n?`<table><tr><th>#</th>${sh_('open','Opened')}${sh_('close','Closed')}${sh_('held','Held')}<th>Asset</th><th>Direction</th><th>Model</th><th>Plan category</th><th>Result</th>${sh_('gain','Gain')}<th></th><th></th></tr>${rows}</table>`:'<div class="m" style="padding:30px;text-align:center">No trades here yet</div>'}</div>${pager}`}
+return`<h3>${title}</h3><div class="row" style="margin-bottom:10px"><span class="m" style="font-size:12px">Showing ${n?off+1:0}–${off+sh.length} of ${n}<i class="sep">·</i>Click a trade to open it</span>${pgs}</div><div class="card" style="padding:0;overflow-x:auto">${n?`<table class="trt"><tr><th>#</th>${sh_('open','Opened')}${sh_('close','Closed')}${sh_('held','Held')}<th>Asset</th><th>Direction</th><th>Model</th><th>Plan category</th><th>Result</th>${sh_('gain','Gain')}<th></th><th></th></tr>${rows}</table>`:'<div class="m" style="padding:30px;text-align:center">No trades here yet</div>'}</div>${pager}`}
 const CHEV='<svg class="chev arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
 const FL={};
 const fsel=(k,all,list)=>{FL[k]=list;return`<div class="dd fdd ${F[k]?'act':''}"><div class="ddb" onclick="tgf('${k}')"><span>${E(F[k]||all)}</span>${CHEV}</div><div class="ddm" id="fm_${k}">${[['',all],...list.map(v=>[v,v])].map(([v,lb],i)=>`<div class="ddi ${F[k]==v?'sel':''}" onclick="setF('${k}',${i-1})"><span>${E(lb)}</span>${F[k]==v?'<span class="ck">✓</span>':''}</div>`).join('')}</div></div>`};
 function tgf(k){const m=$('#fm_'+k),o=m.style.display=='block';hideDD();if(!o)m.style.display='block'}
 function setF(k,i){F[k]=i<0?'':FL[k][i];PG={};hideDD();R()}
 const filters=()=>{const u=(a,k)=>[...new Set([...a,...S.trades.map(t=>t[k]).filter(Boolean)])];const on=F.asset||F.model||F.cat||F.dir||F.res;
-return`<div class="row fbar" style="justify-content:flex-start;gap:8px;margin-bottom:20px;flex-wrap:wrap"><span class="m" style="font-size:12px;margin-right:4px">Filter</span>${fsel('asset','All assets',u(S.assets,'asset'))}${fsel('model','All models',u(S.models,'model'))}${fsel('cat','All plan categories',u(S.cats,'cat'))}${fsel('dir','All directions',['Long','Short'])}${fsel('res','All results',['Win','Loss','BE'])}${on?`<a class="x" style="font-size:12px;margin-left:6px" onclick="F={asset:'',model:'',cat:'',dir:'',res:''};PG={};R()">Reset</a>`:''}</div>`};
-const nav=t=>`<div class="row" style="justify-content:flex-start;gap:12px;margin-bottom:20px"><button class="ib" onclick="mv(-1)">‹</button><b style="min-width:150px;text-align:center">${t}</b><button class="ib" onclick="mv(1)">›</button><a class="x" style="font-size:12px;margin-left:auto" onclick="cur=new Date();R()">Today</a></div>`;
+return`<div class="row fbar" style="justify-content:flex-start;gap:8px;margin-bottom:20px;flex-wrap:wrap"><span class="m" style="font-size:12px;margin-right:4px">Filter</span>${fsel('asset','All assets',u(S.assets,'asset'))}${fsel('model','All models',u(S.models,'model'))}${fsel('cat','All plan categories',u(S.cats,'cat'))}${fsel('dir','All directions',['Long','Short'])}${fsel('res','All results',['Win','Loss','BE'])}${on?`<a class="lk" style="font-size:13px;margin-left:6px" onclick="F={asset:'',model:'',cat:'',dir:'',res:''};PG={};R()">Reset</a>`:''}</div>`};
+const nav=t=>`<div class="row" style="justify-content:flex-start;gap:12px;margin-bottom:20px"><button class="ib" onclick="mv(-1)">‹</button><b style="min-width:150px;text-align:center">${t}</b><button class="ib" onclick="mv(1)">›</button><a class="lk" style="font-size:13px;margin-left:auto" onclick="cur=new Date();R()">Today</a></div>`;
 const mv=d=>{BF={q:-1,m:-1};cur=new Date(cur.getFullYear(),cur.getMonth()+d*(sub=='y'?12:sub=='q'?3:1),1);R()};
 const agg=(l,f)=>{const m={};l.forEach(t=>(m[f(t)]=m[f(t)]||[]).push(t));return Object.entries(m).sort().reverse()};
 const tone=(s,c)=>c?(s>0?'cg':s<0?'cr':'cy'):'';
+const BZJ=0.5,KZ=s=>s>BZJ?'g':s<-BZJ?'r':'y',aBE=x=>x.length>0&&x.every(t=>!C(t)),KY=(s,x)=>!x.length?K(s):aBE(x)?'y':KZ(s),TY=(s,x)=>!x.length?'':aBE(x)?'cy':'c'+KZ(s);
 const OPEN=new Set();
-const rr=(n,x,key,go,inner)=>{const s=st(x,1),o=key&&OPEN.has(key);return`<div class="mr ${tone(s.tot,1)} ${key?'ck':''}" ${key?`onclick="OPEN.has('${key}')?OPEN.delete('${key}'):OPEN.add('${key}');R()"`:''}><b>${key?`<span class="car ${o?'o':''}">›</span>`:''}${n}${o&&go?`<a class="rv" onclick="event.stopPropagation();${go}">Open full review →</a>`:''}</b><span style="font-size:13px"><b class="${K(s.tot)}">${P(s.tot)}</b><i class="sep">·</i>${wrS(s.wr)} Win rate<i class="sep">·</i>${cnt(x.length,'Trade')}</span></div>${o?`<div class="mx">${inner!=null?inner:cards(x)}</div>`:''}`};
+const rr=(n,x,key,go,inner)=>{const s=st(x,1),o=key&&OPEN.has(key);return`<div class="mr ${TY(s.tot,x)} ${key?'ck':''}" ${key?`onclick="OPEN.has('${key}')?OPEN.delete('${key}'):OPEN.add('${key}');R()"`:''}><b>${key?`<span class="car ${o?'o':''}">›</span>`:''}${n}${o&&go?`<a class="rv" onclick="event.stopPropagation();${go}">Open full review →</a>`:''}</b><span style="font-size:13px"><b class="${KY(s.tot,x)}">${P(s.tot)}</b><i class="sep">·</i>${wrS(s.wr)} Win rate<i class="sep">·</i>${cnt(x.length,'Trade')}</span></div>${o?`<div class="mx">${inner!=null?inner:cards(x)}</div>`:''}`};
 const goRev=(s,y,m)=>`sub='${s}';cur=new Date(${y},${m},1);BF={q:-1,m:-1};R();scrollTo(0,0)`;
 function calV(l){const y=cur.getFullYear(),m=cur.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
 let h=nav(lbl(cur))+`<div class="cal">`+['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Week'].map(d=>`<i>${d}</i>`).join('');
 const c=[];for(let i=0;i<off;i++)c.push(0);for(let d=1;d<=n;d++)c.push(d);while(c.length%7)c.push(0);
-for(let r=0;r<c.length/7;r++){let ws=0,wc=0;for(let k=0;k<7;k++){const d=c[r*7+k];if(!d){h+='<div></div>';continue}
-const ts=l.filter(t=>t.close.slice(0,10)==`${y}-${z2(m+1)}-${z2(d)}`),s=ts.reduce((a,t)=>a+G(t),0),ab=ts.length&&ts.every(t=>!C(t));ws+=s;wc+=ts.length;
-h+=`<div class="cd ${ab?'cy':tone(s,ts.length)}"><span>${d}</span>${ts.length?`<div><b class="${ab?'y':K(s)}">${P(s)}</b><br><small>${cnt(ts.length,'Trade')}</small></div>`:''}</div>`}
-h+=`<div class="cd wk ${tone(ws,wc)}">${wc?`<b class="${K(ws)}">${P(ws)}</b>`:'<span>–</span>'}</div>`}
+for(let r=0;r<c.length/7;r++){let ws=0,wc=0,wt=[];const wd=c.slice(r*7,r*7+7).filter(Boolean),wa=`${y}-${z2(m+1)}-${z2(wd[0])}`,wb=`${y}-${z2(m+1)}-${z2(wd[wd.length-1])}`;for(let k=0;k<7;k++){const d=c[r*7+k];if(!d){h+='<div></div>';continue}
+const ts=l.filter(t=>t.close.slice(0,10)==`${y}-${z2(m+1)}-${z2(d)}`),s=ts.reduce((a,t)=>a+G(t),0),ab=ts.length&&ts.every(t=>!C(t));ws+=s;wc+=ts.length;wt.push(...ts);
+h+=`<div class="cd ${TY(s,ts)}${ts.length?' cdk':''}"${ts.length?` onclick="openDay('${y}-${z2(m+1)}-${z2(d)}')"`:''}><span>${d}</span>${ts.length?`<div><b class="${KY(s,ts)}">${P(s)}</b><br><small>${cnt(ts.length,'Trade')}</small></div>`:''}</div>`}
+h+=`<div class="cd wk ${TY(ws,wt)}${wc?' cdk':''}"${wc?` onclick="openDay('${wa}','${wb}')"`:''}>${wc?`<div><b class="${KY(ws,wt)}">${P(ws)}</b><br><small>${cnt(wc,'Trade')}</small></div>`:'<span>–</span>'}</div>`}
 h+='</div><h3>Monthly performance</h3>';
 const yl=l.filter(t=>+t.close.slice(0,4)==y),v=MS.map((_,i)=>yl.filter(t=>+t.close.slice(5,7)-1==i).reduce((a,t)=>a+G(t),0)),yt=v.reduce((a,b)=>a+b,0),mp=Math.max(0,...v),mn=Math.max(0,...v.map(x=>-x)),BH=150,ph=mp+mn?BH*mp/(mp+mn):BH,nh=BH-ph,sc=(mp+mn)||1;
 h+=`<div class="card"><div style="margin-bottom:12px"><b>${y}</b></div><div class="bars">${v.map((s,i)=>`<div><div class="bp" style="height:${ph}px">${s>0?`<b data-tip="${MS[i]} ${y}: ${P(s)}" style="height:${s/sc*BH}px"></b>`:''}</div><div class="bz"></div><div class="bn" style="height:${nh}px">${s<0?`<b class="neg" data-tip="${MS[i]} ${y}: ${P(s)}" style="height:${-s/sc*BH}px"></b>`:''}</div><span>${MS[i]}</span></div>`).join('')}</div></div>`;
 h+='<h3>Monthly results</h3>'+(agg(l,t=>t.close.slice(0,7)).map(([k,x])=>rr(lbl(new Date(+k.slice(0,4),+k.slice(5)-1,1)),x,'m'+k,goRev('mo',+k.slice(0,4),+k.slice(5)-1))).join('')||'<div class="empty">No trades yet</div>');
 h+='<h3>Quarterly results</h3>'+agg(l,t=>t.close.slice(0,4)+' Q'+(Math.floor((+t.close.slice(5,7)-1)/3)+1)).map(([k,x])=>rr(k,x,'q'+k,goRev('q',+k.slice(0,4),(+k.slice(-1)-1)*3))).join('');
 h+='<h3>Yearly results</h3>'+agg(l,t=>t.close.slice(0,4)).map(([k,x])=>rr(k,x,'y'+k,goRev('y',+k,0))).join('');return h}
-function cards(x){return x.length?`<div class="tg">${[...x].reverse().map(t=>{const g=G(t),sh=t.shots||[];return`<div class="tc" onclick="openT(${t.id})">${sh.length?`<div class="im"><img data-k="${sh[sh.length-1]}"></div>`:'<div class="ph">No screenshot · Click to add</div>'}<div class="tci"><div class="row"><span style="display:flex;gap:6px">${atag(t.asset)}<span class="pill ${t.res[0]}">${t.res}</span></span><b class="n ${KT(t)}">${P(g)}</b></div>${t.model||t.cat?`<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${t.model?chip(t.model):''}${t.cat?cchip(t.cat):''}</div>`:''}<div class="m" style="font-size:12px">${dt(t.close)}${sh.length>1?'<i class="sep">·</i>'+cnt(sh.length,'Shot'):''}</div>${t.note?`<div class="nt">${E(t.note)}</div>`:''}</div></div>`}).join('')}</div>`:'<div class="empty">No trades in this period</div>'}
+const progS=o=>o.length?`<div class="row" style="margin:32px 0 12px"><h3 style="margin:0">In progress</h3><span class="m" style="font-size:13px">${cnt(o.length,'Open trade')}<i class="sep">·</i>Not counted in statistics</span></div>${cards(o)}`:'';
+function cards(x){return x.length?`<div class="tg">${[...x].reverse().map(t=>{const g=G(t),sh=t.shots||[];return`<div class="tc" onclick="openT(${t.id})">${sh.length?`<div class="im"><img data-k="${sh[sh.length-1]}"></div>`:'<div class="ph"><span>No screenshots<small>Click to add</small></span></div>'}<div class="tci"><div style="display:flex;gap:8px;align-items:center"><span class="tno">#${NUM.get(t.id)}</span>${atag(t.asset)}${pill(t)}${isO(t)?'':`<b class="n ${KT(t)}" style="font-size:14px;margin-left:8px">${P(g)}</b>`}</div>${t.model||t.cat?`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${t.model?chip(t.model):''}${t.cat?cchip(t.cat):''}</div>`:''}<div class="m" style="font-size:12px">${isO(t)?'Opened '+dt(t.open)+'<i class="sep">·</i>Held '+hm(mins(t)):dt(t.close)}${sh.length>1?'<i class="sep">·</i>'+cnt(sh.length,'Shot'):''}</div>${t.note?`<div class="nt">${E(t.note)}</div>`:''}</div></div>`}).join('')}</div>`:'<div class="empty">No trades in this period</div>'}
 function bhead(t,x,big){const s=st(x,1);return`<div class="bh ${big?'big':''}"><b>${t}</b><span><b class="n ${K(s.tot)}">${P(s.tot)}</b><span class="m"><i class="sep">·</i>${cnt(x.length,'Trade')}</span></span></div>`}
 let BF={q:-1,m:-1};const bfM=v=>{BF.m=v;R()},bfQ=v=>{BF.q=v;BF.m=-1;R()};
 const mOf=t=>+t.close.slice(5,7)-1,qOf=t=>Math.floor(mOf(t)/3);
@@ -340,27 +351,29 @@ return[3,2,1,0].map(k=>[k,x.filter(t=>qOf(t)==k)]).filter(e=>e[1].length).map(([
 function review(l){const y=cur.getFullYear(),m=cur.getMonth(),q=Math.floor(m/3),M=sub=='mo',Y=sub=='y';
 const x=l.filter(t=>+t.close.slice(0,4)==y&&(Y||(M?+t.close.slice(5,7)-1==m:Math.floor((+t.close.slice(5,7)-1)/3)==q)));
 const key=Y?'y'+y:(M?'m':'q')+y+'-'+(M?m:q),best=[...x].sort((a,b)=>G(b)-G(a))[0],ba=byKey(x,'asset')[0];Z.p=S.lshots[key]||(S.lshots[key]=[]);
-return nav(Y?''+y:M?lbl(cur):'Q'+(q+1)+' '+y)+panel(x,Y?(y==new Date().getFullYear()?new Date().getMonth()+1:12):M?1:3,{nomo:M})+
+const mo_n=Y?(y==new Date().getFullYear()?new Date().getMonth()+1:12):M?1:3;AIP={title:Y?''+y:M?lbl(cur):'Q'+(q+1)+' '+y,x,mo:mo_n,key};
+return nav(Y?''+y:M?lbl(cur):'Q'+(q+1)+' '+y)+panel(x,mo_n,{nomo:M,ai:'copyAI'})+
 (best?`<div class="g2" style="gap:16px;margin-top:16px"><div class="card"><div class="lb">Best trade</div><div class="bv ${K(G(best))}">${P(G(best))}</div><div style="display:flex;gap:10px;align-items:center;margin-top:10px">${atag(best.asset)}<span class="m" style="font-size:12px">${dt(best.close)}</span></div></div><div class="card"><div class="lb">Best asset</div><div class="bv ${K(ba.s.tot)}">${P(ba.s.tot)}</div><div style="display:flex;gap:10px;align-items:center;margin-top:10px">${atag(ba.k)}<span class="m" style="font-size:12px">${cnt(ba.x.length,'Trade')}</span></div></div></div>`:'')+
 groups(x)+tradesT(x,'Trades in this period')+`<h3>Trade breakdown</h3>${M?cards(x):bdown(x,Y,y,q)}
 ${insights(key,x)}
 <h3>Lessons learned</h3><textarea rows="6" placeholder="What did you learn this period? What worked, what should change..." oninput="S.notes['${key}']=this.value;sv()">${E(S.notes[key]||'')}</textarea>
 <h3>Screenshots for this ${Y?'year':M?'month':'quarter'}</h3>${shotH('p')}`}
 /* ---------- insights: a note linked to specific trades ---------- */
-function insights(key,x){S.ins=S.ins||{};const L=S.ins[key]||[],num={};x.forEach((t,i)=>num[t.id]=i+1);
+const insG=x=>{const m={};x.forEach(t=>(m[t.close.slice(0,7)]=m[t.close.slice(0,7)]||[]).push(t));const e=Object.entries(m);return e.length>1?e.map(([k,z])=>[lbl(new Date(+k.slice(0,4),+k.slice(5)-1,1)),z]):[['',x]]};
+function insights(key,x){S.ins=S.ins||{};const L=S.ins[key]||[],num={};x.forEach(t=>num[t.id]=NUM.get(t.id));
 return`<div class="row" style="margin:32px 0 12px"><h3 style="margin:0">Insights</h3><button class="sb sm" onclick="addIns('${key}')">+ Add insight</button></div>
 <div class="m" style="font-size:12px;margin:-4px 0 14px">Write a pattern you noticed and mark the trades it applies to.</div>
 ${L.map((n,j)=>{const linked=x.filter(t=>n.trades.includes(t.id));return`<div class="card ins">
 <div class="row"><b style="font-size:13px">Insight ${j+1}</b><a class="x" title="Delete insight" onclick="ask('Delete this insight?',()=>{S.ins['${key}'].splice(${j},1);sv();R()})">✕</a></div>
-<textarea rows="3" style="margin-top:12px;background:var(--c)" placeholder="e.g. Every loss this month came from entering before the London open" oninput="S.ins['${key}'][${j}].text=this.value;sv()">${E(n.text||'')}</textarea>
-<div class="fl" style="margin-top:14px">Linked trades<i class="sep">·</i>Click to mark or unmark</div>
-<div class="tpk">${x.length?x.map(t=>{const g=G(t),on=n.trades.includes(t.id);return`<a class="${on?'on':''}" onclick="togIns('${key}',${j},${t.id})"><span class="m">#${num[t.id]}</span> ${E(t.asset)} <b class="${K(g)}">${P(g)}</b> <span class="m">${dt(t.close).split(',')[0]}</span></a>`}).join(''):'<span class="m" style="font-size:12px">No trades in this period</span>'}</div>
-${linked.length?`<div class="lt">${linked.map(t=>{const sh=t.shots||[],g=G(t);return`<div class="ltc" onclick="openT(${t.id})">${sh.length?`<div class="im"><img data-k="${sh[sh.length-1]}"></div>`:'<div class="ph" style="font-size:11px">No screenshot</div>'}<div class="row" style="padding:8px 10px;font-size:12px"><span>#${num[t.id]} ${E(t.asset)}</span><b class="n ${KT(t)}">${P(g)}</b></div></div>`}).join('')}</div>`:''}
+<textarea rows="3" style="margin-top:16px;background:var(--c)" placeholder="e.g. Every loss this month came from entering before the London open" oninput="S.ins['${key}'][${j}].text=this.value;sv()">${E(n.text||'')}</textarea>
+<div class="fl" style="margin:22px 0 12px">Linked trades<i class="sep">·</i>Click to mark or unmark</div>
+${x.length?insG(x).map(([m,z])=>`${m?`<div class="tpm">${m}</div>`:''}<div class="tpk">${z.map(t=>{const g=G(t),on=n.trades.includes(t.id);return`<a class="${on?'on':''}" onclick="togIns('${key}',${j},${t.id})"><span class="m">#${num[t.id]}</span><span>${E(t.asset)}</span><b class="${KT(t)}">${P(g)}</b><span class="m">${dt(t.close).split(',')[0]}</span></a>`}).join('')}</div>`).join(''):'<div class="tpk"><span class="m" style="font-size:12px">No trades in this period</span></div>'}
+${linked.length?`<div style="margin-top:20px">${cards(linked)}</div>`:''}
 </div>`}).join('')}`}
 function addIns(key){S.ins=S.ins||{};(S.ins[key]=S.ins[key]||[]).push({text:'',trades:[]});sv();R()}
 function togIns(key,j,id){const n=S.ins[key][j],i=n.trades.indexOf(id);i>-1?n.trades.splice(i,1):n.trades.push(id);sv();R()}
 function J(){const l=fl();let h=`<div class="row" style="align-items:flex-start"><div><h1>Journal</h1><div class="m">Full statistics, calendar and period reviews</div></div><button class="btn" onclick="openM()">+ Add trade</button></div><div class="tabs">${SUBS.map(([k,n])=>`<a class="${sub==k?'on':''}" onclick="sub='${k}';BF={q:-1,m:-1};R()">${n}</a>`).join('')}</div>`+filters();
-if(sub=='ov')h+=panel(l,mon(l))+groups(l)+tradesT(l,'All trades');
+if(sub=='ov')AIP={title:'All time',x:l,mo:mon(l),key:null};if(sub=='ov')h+=panel(l,mon(l),{ai:'copyAI'})+groups(l)+progS(opn().filter(t=>!F.res&&(!F.asset||t.asset==F.asset)&&(!F.model||t.model==F.model)&&(!F.cat||t.cat==F.cat)&&(!F.dir||t.dir==F.dir)))+tradesT(l,'All trades');
 if(sub=='cal')h+=calV(l);
 if(sub=='mo'||sub=='q'||sub=='y')h+=review(l);return h}
 /* ---------- dashboard ---------- */
@@ -368,14 +381,14 @@ function heat(l){const m={},nb={};l.forEach(t=>{const k=t.close.slice(0,10);m[k]
 const Y0=new Date().getFullYear(),jan=new Date(Y0,0,1),now=new Date();now.setHours(0,0,0,0);let last=now;l.forEach(t=>{const x=new Date(t.close.slice(0,10)+'T00:00');if(x.getFullYear()==Y0&&x>last)last=x});
 const days=Math.round((new Date(Y0+1,0,1)-jan)/864e5),N=Math.ceil(days/7),doy=x=>Math.round((x-jan)/864e5);
 const mh=MS.map((n,mi)=>`<span style="grid-column:${Math.floor(doy(new Date(Y0,mi,1))/7)+1};grid-row:1;white-space:nowrap">${n}</span>`).join('');
-let cells='';for(let k=0;k<N*7;k++){const x=new Date(Y0,0,1+k);if(k>=days||x>last){cells+='<i style="visibility:hidden"></i>';continue}const v=m[ds(x)],be=v!=null&&!nb[ds(x)],a=v==null?0:Math.min(.9,.35+Math.abs(v)/3*.55);
+let cells='';for(let k=0;k<N*7;k++){const x=new Date(Y0,0,1+k);if(k>=days||x>last){cells+='<i style="visibility:hidden"></i>';continue}const v=m[ds(x)],be=v!=null&&(!nb[ds(x)]||Math.abs(v)<=BZJ),a=v==null?0:Math.min(.9,.35+Math.abs(v)/3*.55);
 cells+=`<i data-tiph="${E(x.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})+': '+(v==null?'No trades':`<b class='${be?'y':v>0?'g':v<0?'r':'y'}'>${be?'BE ':''}${P(v)}</b>`))}" style="${v==null?'':be||v==0?'background:rgba(224,185,100,.5)':v>0?`background:rgba(116,196,151,${a})`:`background:rgba(232,132,140,${a})`}"></i>`}
 return`<div class="hm" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${mh}</div><div class="heat" style="grid-template-columns:repeat(${N},minmax(0,1fr));margin-top:8px">${cells}</div>`}
 function D(){const l=all(),s=st(l,mon(l)),now=new Date(),hr=now.getHours(),td=ds(now),wk=new Date(now);wk.setDate(now.getDate()-((now.getDay()+6)%7));const wks=ds(wk),wke=ds(new Date(wk.getFullYear(),wk.getMonth(),wk.getDate()+6)),ms=td.slice(0,7),ys=td.slice(0,4);
 const per=(n,f)=>{const x=l.filter(t=>f(t.close.slice(0,10))),q=st(x,1);return`<div class="card"><div class="pl">${n}</div><div class="bv ${K(q.tot)}">${P(q.tot)}</div><div class="sub">${cnt(x.length,'Trade')}${q.wr!=null?'<i class="sep">·</i>'+q.wr.toFixed(0)+'% Win rate':''}</div></div>`};
 const edge=(n,key,show)=>{const e=byKey(l,key).filter(x=>x.k!='—'),b=e[0],w=e.length>1?e[e.length-1]:null;
 const meta=x=>`<div class="m" style="font-size:12px;margin-top:12px">${cnt(x.x.length,'Trade')}<i class="sep">·</i>${wrS(x.s.wr)} Win rate<i class="sep">·</i>Avg win <b class="n ${x.s.w?'g':''}">${x.s.w?P(x.s.aw):'–'}</b></div>`;
-const line=(lb,x)=>`<div style="display:flex;gap:12px;align-items:center">${lb?`<span class="eh">${lb}</span>`:''}${x?`${show(x.k)}<b class="n ${K(x.s.tot)}" style="font-size:14px">${P(x.s.tot)}</b>`:'<span class="m">—</span>'}</div>${x?meta(x):''}`;
+const line=(lb,x)=>`<div style="display:flex;gap:12px;align-items:center">${lb?`<span class="eh">${lb}</span>`:''}${x?`${show(x.k)}<b class="n ${K(x.s.tot)}" style="font-size:14px;margin-left:4px">${P(x.s.tot)}</b>`:'<span class="m">—</span>'}</div>${x?meta(x):''}`;
 return`<div class="card" style="margin:0"><div class="et">${n}</div>${b?line('',b)+`<div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--b)">${line('Weakest:',w)}</div>`:'<div class="m">No data yet</div>'}</div>`};
 return`<div class="row" style="align-items:flex-start;margin-bottom:24px"><div><h1>${hr<5?'Good night':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'}, USPIK</h1><div class="m">${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}<i class="sep">·</i>${cnt(l.length,'Trade')} in your journal</div></div><button class="btn" onclick="openM()">+ Add trade</button></div>
 <div class="g4">${per('Today',d=>d==td)}${per('This week',d=>d>=wks&&d<=wke)}${per('This month',d=>d.slice(0,7)==ms)}${per('This year',d=>d.slice(0,4)==ys)}</div>
@@ -386,14 +399,14 @@ return`<div class="row" style="align-items:flex-start;margin-bottom:24px"><div><
 <div><div class="lb">Current drawdown</div><div class="bv ${s.cdd?'r':''}">${ddS(s.cdd)}</div><div class="sub">${s.cdd?'Below your best point':'At your all-time high'}</div></div></div></div></div></div>
 <div class="card"><div class="row" style="margin-bottom:4px;align-items:flex-start"><div><b>Trading days</b><div class="m" style="font-size:12px;margin-top:6px">Each square is one day of ${new Date().getFullYear()}. Hover a square to see that day's result.</div></div><span class="hl"><span><i style="background:var(--c)"></i>No trades</span><span><i style="background:rgba(232,132,140,.75)"></i>Loss day</span><span><i style="background:rgba(224,185,100,.5)"></i>BE day</span><span><i style="background:rgba(116,196,151,.75)"></i>Win day</span></span></div><div style="margin-top:16px">${heat(l)}</div></div>
 <h3>Your edge</h3><div class="g3">${edge('Best asset','asset',atag)}${edge('Best entry model','model',chip)}${edge('Best plan category','cat',cchip)}</div>
-<div class="row" style="margin:32px 0 12px"><h3 style="margin:0">Recent trades</h3><a class="x" style="font-size:13px" onclick="tab='journal';sub='ov';R();scrollTo(0,0)">Open journal →</a></div>${cards(l.slice(-6))}`}
+${progS(opn())}<div class="row" style="margin:32px 0 12px"><h3 style="margin:0">Recent trades</h3><a class="lk" style="font-size:13px" onclick="tab='journal';sub='ov';R();scrollTo(0,0)">Open journal →</a></div>${cards(l.slice(-6))}`}
 /* ---------- backtests: library + live editor ---------- */
 const btL=b=>parse(b.t).map(g=>({g}));
 function B(){if(BE)return bed();
 return`<div class="row" style="align-items:flex-start"><div><h1>Backtests</h1><div class="m" style="max-width:620px">Your library of strategy backtests. Test as many strategies as you like: paste the results in R and see the full statistics instantly. Separate from your journal.</div></div><button class="btn" onclick="BE={i:null,n:'',d:365,t:''};MCN=null;R()">+ New backtest</button></div>
 <div style="margin-top:24px">${S.bts.length?`<div class="tg">${S.bts.map((b,i)=>{const l=btL(b);BZ=bzOf(b);const s=st(l,b.d/30.4);BZ=0;return`<div class="card" style="cursor:pointer;margin:0" onclick="BE={i:${i},...S.bts[${i}]};MCN=null;R();scrollTo(0,0)"><div class="row"><b>${E(b.n||'Untitled')}</b><b class="n ${K(s.tot)}">${P(s.tot)}</b></div><div style="margin:12px 0">${spark(l.map(G))}</div><div class="m" style="font-size:12px">${cnt(l.length,'Trade')}<i class="sep">·</i>${wrS(s.wr)} Win rate<i class="sep">·</i>${cnt(b.d,'Day')}</div></div>`}).join('')}</div>`:'<div class="empty">No backtests yet. Click New backtest to create one.</div>'}</div>`}
-const bp=()=>{BZ=bzOf(BE);const r=panel(btL(BE),BE.d/30.4,{bt:1});BZ=0;return r};
-function bed(){return`<div class="row" style="margin-bottom:22px"><a class="x" style="font-size:13px" onclick="BE=null;R()">← All backtests</a><span class="saved" id="svd">Saved</span></div><div class="bed"><div>
+const bp=()=>{BZ=bzOf(BE);const r=panel(btL(BE),BE.d/30.4,{bt:1,ai:'copyBT'});BZ=0;return r};
+function bed(){return`<div class="row" style="margin-bottom:22px"><a class="lk" style="font-size:13px" onclick="BE=null;R()">← All backtests</a><span class="saved" id="svd">Saved</span></div><div class="bed"><div>
 <h2>${BE.i==null?'New backtest':'Edit backtest'}</h2>
 <div class="fl">Name</div><input class="inp" value="${E(BE.n)}" placeholder="e.g. London breakout 2025" oninput="BE.n=this.value">
 <div class="row fl"><span>Trade results in R</span><span id="vc">${cnt(parse(BE.t).length,'Trade')}</span></div>
@@ -423,7 +436,7 @@ idx.forEach(j=>{for(let r=0;r<RUNS;r++)col[r]=paths[r*W+j];const s=Array.from(co
 const H=300,NT=nice(Math.min(0,...P5),Math.max(...P95)),mn=NT.a,mx=NT.b,pad=10,x=k=>idx[k]/n*1000,y=v=>pad+(1-(v-mn)/(mx-mn))*(H-2*pad);
 const band=(A,B)=>A.map((v,k)=>x(k)+','+y(v)).join(' ')+' '+B.map((v,k)=>x(k)+','+y(v)).reverse().join(' ');
 let gr='',lb='';NT.t.forEach(v=>{gr+=`<line x1="0" x2="1000" y1="${y(v)}" y2="${y(v)}" stroke="#2b2d33" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>`;lb+=`<span style="top:${y(v)/H*100}%">${v.toFixed(NT.d).replace('-','−')}R</span>`})
-const prof=fin.filter(v=>v>0).length/RUNS*100;MCD={idx,P5,P25,P50,P75,P95,n,y,H};
+const prof=fin.filter(v=>v>0).length/RUNS*100;MCD={idx,P5,P25,P50,P75,P95,n,y,H};MCS={n,p5:pct(fin,5),p50:pct(fin,50),p95:pct(fin,95),dd50:pct(dds,50),dd95:pct(dds,95),prof,ls50:pct(ls,50),ls95:pct(ls,95)};
 box.innerHTML=`<h3>Monte Carlo simulation</h3><div class="card">
 <div class="row" style="align-items:flex-start;flex-wrap:wrap"><div class="m" style="font-size:13px;max-width:560px">1,000 runs. Each run builds a new sequence of ${n} trades by picking at random from your ${gs.length} results, so the same edge plays out with different luck.${gs.length<20?' <span class="y">With fewer than 20 results the simulation is only a rough guide.</span>':''}</div>
 <div class="row" style="gap:8px"><span class="m" style="font-size:12px" title="How many future trades each run simulates. Your results are reused at random, so you can simulate more trades than you have.">Trades per run</span><input class="inp" type="number" value="${n}" style="width:90px;padding:7px 10px" onchange="MCN=+this.value||null;mcRun()"><button class="sb" onclick="mcRun()">Run again</button></div></div>
@@ -442,9 +455,9 @@ const mo_=(h,c)=>{$('#md').innerHTML=`<div class="mod ${c||''}">${h}</div>`;$('#
 const cm=()=>{$('#md').style.display='none';$('#md').innerHTML='';delete Z.m};
 function ask(msg,fn,sub){window._ok=fn;$('#cf').innerHTML=`<div class="mod sm"><b>${msg}</b><div class="m" style="font-size:13px;margin-top:6px">${sub||"This can't be undone."}</div><div class="g2" style="margin-top:20px"><button class="sb" onclick="$('#cf').style.display='none'">Cancel</button><button class="sb dg" onclick="$('#cf').style.display='none';_ok()">Delete</button></div></div>`;$('#cf').style.display='flex'}
 function note(msg){$('#cf').innerHTML=`<div class="mod sm"><b>${msg}</b><div style="margin-top:20px;text-align:right"><button class="btn" onclick="$('#cf').style.display='none'">OK</button></div></div>`;$('#cf').style.display='flex'}
-document.addEventListener('keydown',e=>{if($('#lb').style.display=='grid'&&(e.key=='ArrowLeft'||e.key=='ArrowRight'))lbGo(e.key=='ArrowLeft'?-1:1);if(e.key=='Escape'){if($('#lb').style.display=='grid')lbClose();else if($('#cf').style.display=='flex')$('#cf').style.display='none';else if(document.querySelector('.ddm[style*="block"]'))hideDD();else if($('#md').style.display=='flex'){if($('#f_od'))cancelM();else{cm();R()}}}});
-const seg=(k,o)=>`<div class="seg">${o.map(([v,c])=>`<button class="${c} ${TF[k]==v?'on':''}" onclick="sg(this,'${k}','${v}')">${v}</button>`).join('')}</div>`;
-function sg(b,k,v){if(k=='res'){$('#f_rrl').textContent=rrLbl(v);const f=$('#f_rr');if(!TF.rt)f.value=v=='BE'?0:1;else if(v!='BE'&&f.value!=='')f.value=Math.abs(+f.value)}TF[k]=v;[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+document.addEventListener('keydown',e=>{if($('#lb').style.display=='grid'&&(e.key=='ArrowLeft'||e.key=='ArrowRight'))lbGo(e.key=='ArrowLeft'?-1:1);if(e.key=='Escape'){if($('#lb').style.display=='grid')lbClose();else if($('#cf').style.display=='flex')$('#cf').style.display='none';else if(document.querySelector('.ddm[style*="block"]'))hideDD();else if($('#md').style.display=='flex'){if($('#f_od'))cancelM();else if($('#md .dayM'))closeDay();else backT()}}});
+const seg=(k,o)=>`<div class="seg">${o.map(([v,c,lb])=>`<button class="${c} ${TF[k]==v?'on':''}" data-v="${v}" onclick="sg(this,'${k}','${v}')">${lb||v}</button>`).join('')}</div>`;
+function sg(b,k,v){if(k=='res'){const o=v=='Open';$('#f_cw').style.display=$('#f_rw').style.display=o?'none':'';if(o){TF[k]=v;[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');return}TF.rc=v=='Loss'?1:0;$('#f_rrl').textContent=rrLbl(v);const f=$('#f_rr'),x=parseFloat(f.value);if(v=='Win')f.value=!isNaN(x)&&Math.abs(x)>0.5?Math.abs(x):1;else if(v=='Loss')f.value=!isNaN(x)&&Math.abs(x)>0.5?-Math.abs(x):-1;else if(isNaN(x)||Math.abs(x)>0.5)f.value=0}TF[k]=v;[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}
 const DD={asset:{list:()=>S.assets,ph:'Select asset',np:'New asset...',up:1},model:{list:()=>S.models,ph:'Select model',np:'New model...',c:1},cat:{list:()=>S.cats,ph:'Select plan category',np:'New category...',c:1}};
 const ddH=k=>`<div class="dd"><div class="ddb" onclick="tgd('${k}')"><span id="${k}_v"></span>${CHEV}</div><div class="ddm" id="${k}_m"></div></div>`;
 function ddR(k){const L=DD[k].list(),c=DD[k].c,ct=k=='cat'?'ct':'';$('#'+k+'_m').innerHTML=L.map((v,i)=>`<div class="ddi ${TF[k]==v?'sel':''}" onclick="pk('${k}',${i})"><span>${c?`<b class="cdot" title="Change colour" style="--cc:${ccol(v,ct)}" onclick="event.stopPropagation();PK=PK&&PK.k=='${k}'&&PK.i==${i}?null:{k:'${k}',i:${i}};ddR('${k}')"></b>`:''}${E(v)}</span><a title="Remove from list" onclick="event.stopPropagation();rmd('${k}',${i})">✕</a></div>${PK&&PK.k==k&&PK.i==i?`<div class="sw" onclick="event.stopPropagation()">${CP.map(x=>`<b style="background:${x}" class="${ccol(v,ct)==x?'on':''}" onclick="setC('${k}',${i},'${x}')"></b>`).join('')}</div>`:''}`).join('')+`<div class="ddn"><input id="${k}_n" placeholder="${DD[k].np}" onkeydown="if(event.key=='Enter'){event.preventDefault();add('${k}')}"><button class="sb" onclick="add('${k}')">+</button></div>`;
@@ -477,45 +490,84 @@ $('#'+id+'_p').innerHTML=`<div class="tpw"><div><div class="tph">Hour</div><div 
 function tpSet(id,part,x){let [hh,mm]=($('#'+id).value||'00:00').split(':');if(part=='h')hh=x;else mm=x;const v=hh+':'+mm;$('#'+id).value=v;$('#'+id+'_t').textContent=v;if(part=='m')hideDD();else{const p=$('#'+id+'_p'),s=[...p.querySelectorAll('.tpc')].map(e=>e.scrollTop);drawTp(id);p.querySelectorAll('.tpc').forEach((e,i)=>e.scrollTop=s[i])}}
 function openM(id){const t=id?S.trades.find(x=>x.id==id):null,n=new Date(),d=ds(n),tm=`${z2(n.getHours())}:${z2(n.getMinutes())}`;
 if(t){t.shots=t.shots||[];TF={edit:id,rt:1,dir:t.dir,res:t.res,asset:t.asset,model:t.model||'',cat:t.cat||'',shots:t.shots}}else TF={dir:'Long',res:'Win',asset:S.assets[0]||'',model:'',cat:'',shots:[]};Z.m=TF.shots;
-const od=t?t.open.slice(0,10):d,ot=t?t.open.slice(11,16):tm,cd=t?t.close.slice(0,10):d,ct=t?t.close.slice(11,16):tm;
+const od=t?t.open.slice(0,10):d,ot=t?t.open.slice(11,16):tm,cd=t&&t.close?t.close.slice(0,10):d,ct=t&&t.close?t.close.slice(11,16):tm,op=TF.res=='Open';
 mo_(`<div class="row"><b style="font-size:16px">${t?'Edit trade':'New trade'}</b><a class="x" onclick="cancelM()">✕</a></div><div class="tm2"><div><label>Asset</label>${ddH('asset')}
 <label>Open</label><div class="g2">${dpH('f_od',od)}${tpH('f_ot',ot)}</div>
-<label>Close</label><div class="g2">${dpH('f_cd',cd)}${tpH('f_ct',ct)}</div>
-<label>Direction</label>${seg('dir',[['Long','W'],['Short','S']])}<label>Result</label>${seg('res',[['Win','W'],['Loss','L'],['BE','B']])}
-<label id="f_rrl">${rrLbl(TF.res)}</label><input id="f_rr" type="number" step="0.1" value="${t?rrOf(t):1}" oninput="TF.rt=1"></div>
+<div id="f_cw"${op?' style="display:none"':''}><label>Close</label><div class="g2">${dpH('f_cd',cd)}${tpH('f_ct',ct)}</div></div>
+<label>Direction</label>${seg('dir',[['Long','W'],['Short','S']])}<label>Result</label>${seg('res',[['Win','W'],['Loss','L'],['BE','B'],['Open','O','In progress']]).replace('class="seg"','class="seg" id="f_res"')}
+<div id="f_rw"${op?' style="display:none"':''}><label id="f_rrl">${rrLbl(TF.res)}</label><input id="f_rr" type="number" step="0.1" value="${t&&!op?rrOf(t):1}" oninput="rrIn(this)"></div></div>
 <div><label>Entry model</label>${ddH('model')}<label>Plan category</label>${ddH('cat')}
 <label>Screenshots</label>${shotH('m')}
 <label>Description</label><textarea id="f_nt" rows="3" style="background:var(--c)" placeholder="Why did you take it? What was the logic? How did you manage it?">${t?E(t.note||''):''}</textarea></div></div>
 <div class="err" id="err"></div>
 <div class="g2" style="margin-top:12px"><button class="sb" onclick="cancelM()">Cancel</button><button class="btn" onclick="at()">${t?'Save changes':'Add trade'}</button></div>`,'tm');['asset','model','cat'].forEach(ddR)}
-const rrLbl=r=>r=='Win'?'Profit in R (RR)':r=='Loss'?'Loss in R':'Result in R · e.g. −0.3 or +0.2';
-const rrOf=t=>{const g=G(t);return t.res=='BE'?g:Math.abs(g)};
+const rrLbl=r=>r=='Win'?'Profit in R':r=='Loss'?'Loss in R':'Result in R';
+const rrOf=t=>+G(t).toFixed(4);
+const resOf=x=>x>0.5?'Win':x<-0.5?'Loss':'BE';
+function setRes(r){TF.res=r;$('#f_rrl').textContent=rrLbl(r);document.querySelectorAll('.seg button').forEach(b=>{if(b.parentNode.id=='f_res')b.classList.toggle('on',b.dataset.v==r)})}
+function rrIn(el){TF.rt=1;const x=parseFloat(el.value);if(isNaN(x))return;let r=resOf(x);if(r=='Win'&&TF.res=='Loss'&&TF.rc)r='Loss';if(r!='Loss')TF.rc=0;setRes(r)}
 function cancelM(){if(!TF.edit)(TF.shots||[]).forEach(idel);const e=TF.edit;cm();if(e)openT(e)}
-function at(){const er=m=>$('#err').textContent=m;if(!TF.asset)return er('Select an asset.');const o=$('#f_od').value+'T'+$('#f_ot').value,c=$('#f_cd').value+'T'+$('#f_ct').value;if(o.length<16||c.length<16)return er('Fill in the open and close date and time.');if(c<o)return er('Close time is before open time.');
-const raw=parseFloat($('#f_rr').value),rv=isNaN(raw)?(TF.res=='BE'?0:1):raw;if(TF.res!='BE'&&!rv)return er(TF.res=='Win'?'Enter the profit in R.':'Enter the loss in R.');
-const d={asset:TF.asset,open:o,close:c,dir:TF.dir,res:TF.res,rr:rv,v:TF.res=='Win'?Math.abs(rv):TF.res=='Loss'?-Math.abs(rv):rv,model:TF.model,cat:TF.cat,shots:TF.shots,note:$('#f_nt').value.trim()};
+function at(){const er=m=>$('#err').textContent=m;if(!TF.asset)return er('Select an asset.');const o=$('#f_od').value+'T'+$('#f_ot').value,c=$('#f_cd').value+'T'+$('#f_ct').value;if(TF.res=='Open'){if(o.length<16)return er('Fill in the open date and time.');const d={asset:TF.asset,open:o,close:'',dir:TF.dir,res:'Open',rr:0,v:0,model:TF.model,cat:TF.cat,shots:TF.shots,note:$('#f_nt').value.trim()};if(TF.edit){const t=S.trades.find(x=>x.id==TF.edit);Object.assign(t,d);sv();const e=TF.edit;cm();R();openT(e)}else{S.trades.push({id:Date.now(),...d});sv();cm();R()}return}if(o.length<16||c.length<16)return er('Fill in the open and close date and time.');if(c<o)return er('Close time is before open time.');
+const raw=parseFloat($('#f_rr').value),rv=isNaN(raw)?(TF.res=='BE'?0:TF.res=='Win'?1:-1):raw;if(TF.res=='Win'&&!(rv>0))return er('A win needs a positive result in R.');if(TF.res=='Loss'&&!rv)return er('Enter the loss in R.');
+const d={asset:TF.asset,open:o,close:c,dir:TF.dir,res:TF.res,rr:Math.abs(rv),v:TF.res=='Loss'?-Math.abs(rv):TF.res=='Win'?Math.abs(rv):rv,model:TF.model,cat:TF.cat,shots:TF.shots,note:$('#f_nt').value.trim()};
 if(TF.edit){const t=S.trades.find(x=>x.id==TF.edit);Object.assign(t,d);sv();const e=TF.edit;cm();R();openT(e)}else{S.trades.push({id:Date.now(),...d});sv();cm();R()}}
+let DR=null;
+function backT(){cm();R();if(DR)openDay(...DR)}
+function closeDay(){DR=null;cm();R()}
+const fDy=(d,o)=>new Date(d+'T00:00').toLocaleDateString('en-GB',o);
+function openDay(d,e){e=e||d;const ts=fl().filter(t=>{const c=t.close.slice(0,10);return c>=d&&c<=e});if(!ts.length){DR=null;return}DR=[d,e];const s=ts.reduce((a,t)=>a+G(t),0);
+const ti=d==e?fDy(d,{weekday:'long',day:'numeric',month:'long',year:'numeric'}):(d.slice(0,7)==e.slice(0,7)?+d.slice(8):fDy(d,{day:'numeric',month:'short'}))+' – '+fDy(e,{day:'numeric',month:'long',year:'numeric'});
+mo_(`<div class="row dayM"><div><b style="font-size:16px">${ti}</b><div class="m" style="font-size:13px;margin-top:6px"><b class="n ${KY(s,ts)}">${P(s)}</b><i class="sep">·</i>${cnt(ts.length,'Trade')}</div></div><a class="x" onclick="closeDay()">✕</a></div><div class="dayG" style="margin-top:20px">${cards(ts)}</div>`,'dayw')}
 function openT(id){const t=S.trades.find(x=>x.id==id);if(!t)return;TD=t;t.shots=t.shots||[];Z.m=t.shots;const g=G(t);
-mo_(`<div class="row"><div>${atag(t.asset)} <b style="margin-left:6px">${dt(t.open)} → ${dt(t.close)}</b></div><a class="x" onclick="cm();R()">✕</a></div>
-<div class="tl dt" style="margin-top:16px;grid-template-columns:repeat(4,1fr)">${tile('Direction',t.dir,t.dir=='Long'?'g':'r')}${tile('Result',t.res,t.res[0]=='W'?'g':t.res[0]=='L'?'r':'y')}${tile('Gain',P(g),KT(t))}${tile('Held',hm(mins(t)))}</div>
+mo_(`<div class="row"><div><span class="tno" style="font-size:13px;margin-right:6px">#${NUM.get(t.id)}</span>${atag(t.asset)} <b style="margin-left:6px">${dt(t.open)} → ${isO(t)?'<span class="bl">In progress</span>':dt(t.close)}</b></div><a class="x" onclick="backT()">✕</a></div>
+<div class="tl dt" style="margin-top:16px;grid-template-columns:repeat(4,1fr)">${tile('Direction',t.dir,t.dir=='Long'?'g':'r')}${tile('Result',isO(t)?'In progress':t.res,isO(t)?'bl':t.res[0]=='W'?'g':t.res[0]=='L'?'r':'y')}${tile('Gain',isO(t)?'—':P(g),isO(t)?'':KT(t))}${tile('Held',hm(mins(t)))}</div>
 <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center"><span class="m" style="font-size:12px">Model</span>${chip(t.model)}<span class="m" style="font-size:12px;margin-left:10px">Plan category</span>${cchip(t.cat)}</div>
 <label>Screenshots</label>${shotH('m')}
 <label>Description</label><textarea rows="4" style="background:var(--c)" placeholder="Why did you take it? What was the logic? What happened?" oninput="TD.note=this.value;sv()">${E(t.note||'')}</textarea>
-<div class="row" style="margin-top:20px"><button class="sb dg" onclick="del(${t.id})">Delete trade</button><div class="row"><button class="sb" onclick="openM(${t.id})">Edit</button><button class="btn" onclick="cm();R()">Done</button></div></div>`,'wide')}
-function del(id){ask('Delete this trade?',()=>{const t=S.trades.find(x=>x.id==id);(t&&t.shots||[]).forEach(idel);S.trades=S.trades.filter(x=>x.id!=id);sv();if($('#md').style.display=='flex')cm();R()})}
+<div class="row" style="margin-top:20px"><button class="sb dg mb" onclick="del(${t.id})">Delete trade</button><div class="row" style="gap:10px"><button class="sb mb" onclick="openM(${t.id})">Edit</button><button class="btn mb" onclick="backT()">Done</button></div></div>`,'wide')}
+function del(id){ask('Delete this trade?',()=>{const t=S.trades.find(x=>x.id==id);(t&&t.shots||[]).forEach(idel);S.trades=S.trades.filter(x=>x.id!=id);sv();if($('#md').style.display=='flex')cm();R();if(DR)openDay(...DR)})}
+async function bkJson(){const im={},keys=[...S.trades.flatMap(t=>t.shots||[]),...Object.values(S.lshots).flat()];for(const k of keys){const v=await iget(k);if(v)im[k]=v}return JSON.stringify({...S,images:im})}
+async function autoBk(){if(!TA||!S.trades.length)return;let last=0;try{last=+localStorage.getItem('autoBk')||0}catch(e){}if(Date.now()-last<7*864e5)return;
+try{await TA.core.invoke('auto_backup',{contents:await bkJson(),name:'trading-journal-auto-'+ds(new Date())+'.json'});localStorage.setItem('autoBk',String(Date.now()))}catch(e){}}
 async function bk(){const im={},keys=[...S.trades.flatMap(t=>t.shots||[]),...Object.values(S.lshots).flat()];for(const k of keys){const v=await iget(k);if(v)im[k]=v}
 const json=JSON.stringify({...S,images:im}),name='trading-journal-backup-'+ds(new Date())+'.json';
 if(TA&&TA.dialog){try{const path=await TA.dialog.save({defaultPath:name,filters:[{name:'Trading Journal backup',extensions:['json']}]});if(!path)return;await TA.core.invoke('save_text',{path,contents:json});note('Backup saved.');return}catch(e){note('Could not save the backup: '+E(String(e)));return}}
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;a.click()}
 function rs(i){const f=i.files[0];if(!f)return;f.text().then(async x=>{try{const d=JSON.parse(x),im=d.images||{};delete d.images;for(const k in im)await iput(k,im[k]);S=Object.assign(S,d);sv();R();note('Backup restored.')}catch(e){note('Could not read this backup file.')}});i.value=''}
-function R(){$('#nav').innerHTML=TABS.map(([k,n])=>`<a class="${tab==k?'on':''}" onclick="tab='${k}';BE=null;R();scrollTo(0,0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg><span>${n}</span></a>`).join('');if(tab!='journal'||!['mo','q','y'].includes(sub))delete Z.p;$('#v').innerHTML={dash:D,journal:J,bt:B}[tab]();hyd();if(tab=='bt'&&BE)mcRun()}
+let NUM=new Map(),AIP=null,MCS=null;
+const Pa=v=>(v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(2)+'R',pfA=v=>v==null||!isFinite(v)?'n/a':v.toFixed(2),wrA=v=>v==null?'n/a':v.toFixed(1)+'%';
+const AI_PROMPT='You are reviewing my trading journal. I am a swing trader. All results are in R (risk multiples). Win rate excludes breakeven (BE) trades.\nPlease analyse the data below and tell me:\n1. What worked best and why.\n2. Where I lost the most R and what those trades have in common.\n3. Patterns I might be missing (models, plan categories, assets, direction, holding time).\n4. Two or three concrete rules to apply next period.\nBe specific and refer to trades by their # number.';
+function statLines(s){return['Trades: '+s.n+' ('+cnt(s.w,'win')+', '+cnt(s.l,'loss')+', '+s.be+' BE)','Total: '+Pa(s.tot),'Win rate: '+wrA(s.wr),'Profit factor: '+pfA(s.pf),'Expectancy per trade: '+Pa(s.ex),'Average win: '+(s.w?Pa(s.aw):'n/a')+' | Average loss: '+(s.l?Pa(-s.al):'n/a'),'Best trade: '+Pa(s.big)+' | Worst trade: '+Pa(s.worst),'Max drawdown: '+Pa(-s.mdd)+' | Current drawdown: '+Pa(-s.cdd),'Longest win streak: '+s.mw+' | Longest loss streak: '+s.ml]}
+function aiText(t){const x=t.x,s=st(x,t.mo),L=[AI_PROMPT,'','=== PERIOD: '+t.title+' ==='];
+const f=[['Asset',F.asset],['Model',F.model],['Plan category',F.cat],['Direction',F.dir],['Result',F.res]].filter(e=>e[1]).map(e=>e[0]+' = '+e[1]);L.push('Filters: '+(f.length?f.join(', '):'none'),'');
+L.push('--- STATS ---',...statLines(s),'Long win rate: '+wrA(s.long.wr)+' ('+cnt(s.long.n,'trade')+') | Short win rate: '+wrA(s.short.wr)+' ('+cnt(s.short.n,'trade')+')','Average holding time: '+(x.length?hm(s.hold):'n/a'),'');
+for(const[key,name,none] of [['asset','ASSET','No asset'],['model','ENTRY MODEL','No model'],['cat','PLAN CATEGORY','No category'],[hbk,'HOLDING TIME','']]){const e=byKey(x,key);if(!e.length)continue;L.push('--- BY '+name+' ---');e.forEach(({k,x:z,s:q})=>L.push((k=='—'?none:k)+': '+cnt(z.length,'trade')+', win rate '+wrA(q.wr)+', PF '+pfA(q.pf)+', expectancy '+Pa(q.ex)+', total '+Pa(q.tot)));L.push('')}
+L.push('--- TRADES (oldest first) ---');x.forEach(tr=>{let r='#'+NUM.get(tr.id)+' | '+dt(tr.open)+' -> '+dt(tr.close)+' ('+hm(mins(tr))+') | '+tr.asset+' | '+tr.dir+' | Model: '+(tr.model||'-')+' | Category: '+(tr.cat||'-')+' | '+tr.res+' '+Pa(G(tr));if(tr.note)r+=' | Notes: '+tr.note.replace(/\s+/g,' ');L.push(r)});
+if(!t.key){const o=opn();if(o.length){L.push('','--- IN PROGRESS (open trades, not counted in stats) ---');o.forEach(tr=>L.push('#'+NUM.get(tr.id)+' | opened '+dt(tr.open)+' ('+hm(mins(tr))+' ago) | '+tr.asset+' | '+tr.dir+' | Model: '+(tr.model||'-')+' | Category: '+(tr.cat||'-')+(tr.note?' | Notes: '+tr.note.replace(/\s+/g,' '):'')))}}
+if(t.key){const ins=((S.ins||{})[t.key]||[]).filter(n=>(n.text||'').trim()||n.trades.length);if(ins.length){L.push('','--- MY INSIGHTS ---');ins.forEach((n,i)=>L.push((i+1)+'. '+((n.text||'').trim()||'(no text)')+(n.trades.length?' [trades: '+n.trades.map(id=>'#'+(NUM.get(id)||'?')).join(', ')+']':'')))}
+const ll=(S.notes[t.key]||'').trim();if(ll)L.push('','--- MY LESSONS LEARNED ---',ll)}
+return L.join('\n')}
+function btText(){BZ=bzOf(BE);const gs=parse(BE.t),s=st(gs.map(g=>({g})),BE.d/30.4);BZ=0;const L=['You are reviewing a strategy backtest. Results are in R (risk multiples). Results between -'+bzOf(BE)+'R and +'+bzOf(BE)+'R count as breakeven and are excluded from the win rate.\nPlease tell me: how robust this edge looks, the main risks (drawdowns, losing streaks), whether the sample size is enough, and what to test next.','','=== BACKTEST: '+(BE.n||'Untitled')+' ===','Days tested: '+BE.d,'','--- STATS ---',...statLines(s),'Trades per month: '+s.tm.toFixed(1)+' | Gain per month: '+Pa(s.gm)];
+if(MCS)L.push('','--- MONTE CARLO (1,000 runs of '+MCS.n+' trades) ---','Final result: bad case (5%) '+Pa(MCS.p5)+', median '+Pa(MCS.p50)+', good case (95%) '+Pa(MCS.p95),'Max drawdown: typical '+Pa(-MCS.dd50)+', bad case '+Pa(-MCS.dd95),'Runs ending in profit: '+MCS.prof.toFixed(0)+'%','Longest losing streak: typical '+MCS.ls50+', bad case '+MCS.ls95);
+L.push('','--- RESULTS IN ORDER ---',gs.map(g=>(g>0?'+':'')+g).join(', '));return L.join('\n')}
+async function toClip(txt,btn){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}}
+if(btn){const o=btn.textContent;btn.textContent=ok?'Copied ✓':'Copy failed';setTimeout(()=>btn.textContent=o,1800)}}
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'untitled';
+async function saveTxt(name,txt,btn){const done=m=>{if(btn){const o=btn.innerHTML;btn.innerHTML=m;setTimeout(()=>btn.innerHTML=o,1800)}},OK='Saved <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-left:3px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+if(TA&&TA.dialog){try{const path=await TA.dialog.save({defaultPath:name,filters:[{name:'Text file',extensions:['txt']}]});if(!path)return;await TA.core.invoke('save_text',{path,contents:txt});done(OK)}catch(e){note('Could not save the file: '+E(String(e)))}return}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();done(OK)}
+const copyAI=b=>{if(AIP)saveTxt('trading-journal-'+slug(AIP.title)+'-'+ds(new Date())+'.txt',aiText(AIP),b)},copyBT=b=>{if(BE)saveTxt('backtest-'+slug(BE.n||'untitled')+'-'+ds(new Date())+'.txt',btText(),b)};
+function R(){NUM=new Map([...all(),...opn()].map((t,i)=>[t.id,i+1]));$('#nav').innerHTML=TABS.map(([k,n])=>`<a class="${tab==k?'on':''}" onclick="tab='${k}';BE=null;R();scrollTo(0,0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg><span>${n}</span></a>`).join('');if(tab!='journal'||!['mo','q','y'].includes(sub))delete Z.p;$('#v').innerHTML={dash:D,journal:J,bt:B}[tab]();hyd();if(tab=='bt'&&BE)mcRun()}
 document.addEventListener('mouseover',e=>{if(e.target.closest&&e.target.closest('.cw'))return;const el=e.target.closest&&e.target.closest('[title],[data-tip],[data-tiph]'),tp=$('#tip');if(!el){tp.style.display='none';return}if(el.title){el.dataset.tip=el.title;el.removeAttribute('title')}if(el.dataset.tiph)tp.innerHTML=el.dataset.tiph;else tp.textContent=el.dataset.tip;tp.style.display='block'});
 document.addEventListener('mousemove',e=>{const tp=$('#tip');if(tp.style.display!='block')return;const w=tp.offsetWidth,hh=tp.offsetHeight;tp.style.left=Math.min(innerWidth-w-8,e.clientX+12)+'px';tp.style.top=(e.clientY-hh-12<4?e.clientY+16:e.clientY-hh-12)+'px'});
 addEventListener('scroll',()=>{const f=$('.fbar');if(!f)return;const p=f.getBoundingClientRect().top<=(TA?32:0)+0.5&&scrollY>0;f.classList.toggle('pin',p);f.classList.toggle('st',p&&scrollY>150)},{passive:true});
 /* ---------- desktop app (Tauri): own window bar, F11 full screen ---------- */
 if(TA){document.body.classList.add('app');window.TW=TA.window.getCurrentWindow();
 const ic=d=>`<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${d}</svg>`;
-$('#wbar').innerHTML=`<a onclick="TW.minimize()">${ic('<path d="M5 12h14"/>')}</a><a onclick="TW.toggleMaximize()">${ic('<rect x="5" y="5" width="14" height="14" rx="2"/>')}</a><a class="cl" onclick="TW.close()">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</a>`;
+$('#wbar').innerHTML=`<a onclick="TW.minimize()">${ic('<path d="M5 12h14"/>')}</a><a id="wmax" onclick="TW.toggleMaximize()">${ic('<rect x="5" y="5" width="14" height="14" rx="2"/>')}</a><a class="cl" onclick="TW.close()">${ic('<path d="M6 6l12 12M18 6 6 18"/>')}</a>`;
+autoBk();
+const IMAX=ic('<rect x="5" y="5" width="14" height="14" rx="2"/>'),IRES=ic('<rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/>');
+const wmx=async()=>{try{$('#wmax').innerHTML=(await TW.isMaximized())?IRES:IMAX}catch(_){}};wmx();try{TW.onResized(()=>wmx())}catch(_){}
 document.addEventListener('keydown',async e=>{if(e.key=='F11'){e.preventDefault();try{TW.setFullscreen(!(await TW.isFullscreen()))}catch(_){}}})}
 R();
 </script></body></html>
