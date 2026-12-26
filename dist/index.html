@@ -486,7 +486,7 @@ idx.forEach(j=>{for(let r=0;r<RUNS;r++)col[r]=paths[r*W+j];const s=Array.from(co
 const H=300,NT=nice(Math.min(0,...P5),Math.max(...P95)),mn=NT.a,mx=NT.b,pad=10,x=k=>idx[k]/n*1000,y=v=>pad+(1-(v-mn)/(mx-mn))*(H-2*pad);
 const band=(A,B)=>A.map((v,k)=>x(k)+','+y(v)).join(' ')+' '+B.map((v,k)=>x(k)+','+y(v)).reverse().join(' ');
 let gr='',lb='';NT.t.forEach(v=>{gr+=`<line x1="0" x2="1000" y1="${y(v)}" y2="${y(v)}" stroke="#2b2d33" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/>`;lb+=`<span style="top:${y(v)/H*100}%">${v.toFixed(NT.d).replace('-','−')}R</span>`})
-const prof=fin.filter(v=>v>0).length/RUNS*100;MCD={idx,P5,P25,P50,P75,P95,n,y,H};MCS={n,p5:pct(fin,5),p50:pct(fin,50),p95:pct(fin,95),dd50:pct(dds,50),dd95:pct(dds,95),prof,ls50:pct(ls,50),ls95:pct(ls,95)};
+const prof=fin.filter(v=>v>1e-9).length/RUNS*100;MCD={idx,P5,P25,P50,P75,P95,n,y,H};MCS={n,p5:pct(fin,5),p50:pct(fin,50),p95:pct(fin,95),dd50:pct(dds,50),dd95:pct(dds,95),prof,ls50:pct(ls,50),ls95:pct(ls,95)};
 box.innerHTML=`<h3>Monte Carlo simulation</h3><div class="card">
 <div class="row" style="align-items:flex-start;flex-wrap:wrap"><div class="m" style="font-size:13px;max-width:560px">1,000 runs. Each run builds a new sequence of ${n} trades by picking at random from your ${gs.length} results, so the same edge plays out with different luck.${gs.length<20?' <span class="y">With fewer than 20 results the simulation is only a rough guide.</span>':''}</div>
 <div class="row" style="gap:8px"><span class="m" style="font-size:12px" title="How many future trades each run simulates. Your results are reused at random, so you can simulate more trades than you have.">Trades per run:</span><input class="inp" type="number" value="${n}" style="width:90px;padding:7px 10px" onchange="MCN=+this.value||null;mcRun()"><button class="sb" onclick="mcRun()">Run again</button></div></div>
@@ -495,7 +495,7 @@ box.innerHTML=`<h3>Monte Carlo simulation</h3><div class="card">
 ${hist(fin,'Where the runs ended','Final result after '+n+' trades',1)}${hist(dds.map(v=>-v),'How deep the drawdowns got','Max drawdown per run',0)}
 <div class="mg" style="margin-top:24px">
 ${grpT('Final result after '+n+' trades',tile('Bad case',P(pct(fin,5)),K(pct(fin,5)),'Only 5% of runs ended worse than this')+tile('Median',P(pct(fin,50)),K(pct(fin,50)))+tile('Good case',P(pct(fin,95)),K(pct(fin,95)),'Only 5% of runs ended better than this'))}
-${grpT('Risk',tile('Typical DD',ddS(pct(dds,50)),'r','Typical deepest drawdown in a run')+tile('Bad case DD',ddS(pct(dds,95)),'r','5% of runs had a deeper drawdown than this')+tile('In profit',prof.toFixed(0)+'%',prof>=50?'g':'r','Share of runs that finished above 0R'))}
+${grpT('Risk',tile('Typical DD',ddS(pct(dds,50)),'r','Typical deepest drawdown in a run')+tile('Bad case DD',ddS(pct(dds,95)),'r','5% of runs had a deeper drawdown than this')+tile('In profit',wrS(prof),prof>=50?'g':'r','Share of runs that finished above 0R'))}
 ${grpT('Losing streaks',tile('Typical',cnt(pct(ls,50),'Loss'),'r','Median of the longest losing streak per run')+tile('Bad case',cnt(pct(ls,95),'Loss'),'r','5% of runs had a longer losing streak than this'))}
 </div></div>`}
 function btSave(){const d={n:BE.n.trim()||'Untitled',d:BE.d>0?+BE.d:null,dv:1,t:BE.t,z:bzOf(BE)};if(BE.i==null)S.bts.push(d);else S.bts[BE.i]=d;sv();clearTimeout(MCT);BE=null;R();window.scrollTo(0,0)}
@@ -608,7 +608,7 @@ if(t.key){const ins=((S.ins||{})[t.key]||[]).filter(n=>(n.text||'').trim()||n.tr
 const ll=(S.notes[t.key]||'').trim();if(ll)L.push('','--- MY LESSONS LEARNED ---',ll)}
 return L.join('\n')}
 function btText(){BZ=bzOf(BE);const gs=parse(BE.t),nd=btDays(BE),s=st(gs.map(g=>({g})),(nd||30.4)/30.4);BZ=0;const L=['You are reviewing a strategy backtest. Results are in R (risk multiples). Results between -'+bzOf(BE)+'R and +'+bzOf(BE)+'R count as breakeven and are excluded from the win rate.\nPlease tell me: how robust this edge looks, the main risks (drawdowns, losing streaks), whether the sample size is enough, and what to test next.','','=== BACKTEST: '+(BE.n||'Untitled')+' ===','Days tested: '+(nd||'n/a'),'','--- STATS ---',...statLines(s),nd?'Trades per month: '+s.tm.toFixed(1)+' | Gain per month: '+Pa(s.gm):'Trades per month: n/a | Gain per month: n/a'];
-if(MCS)L.push('','--- MONTE CARLO (1,000 runs of '+MCS.n+' trades) ---','Final result: bad case (5%) '+Pa(MCS.p5)+', median '+Pa(MCS.p50)+', good case (95%) '+Pa(MCS.p95),'Max drawdown: typical '+Pa(-MCS.dd50)+', bad case '+Pa(-MCS.dd95),'Runs ending in profit: '+MCS.prof.toFixed(0)+'%','Longest losing streak: typical '+MCS.ls50+', bad case '+MCS.ls95);
+if(MCS)L.push('','--- MONTE CARLO (1,000 runs of '+MCS.n+' trades) ---','Final result: bad case (5%) '+Pa(MCS.p5)+', median '+Pa(MCS.p50)+', good case (95%) '+Pa(MCS.p95),'Max drawdown: typical '+Pa(-MCS.dd50)+', bad case '+Pa(-MCS.dd95),'Runs ending in profit: '+wrA(MCS.prof),'Longest losing streak: typical '+MCS.ls50+', bad case '+MCS.ls95);
 L.push('','--- RESULTS IN ORDER ---',gs.map(g=>(g>0?'+':'')+g).join(', '));return L.join('\n')}
 async function toClip(txt,btn){let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}}
 if(btn){const o=btn.textContent;btn.textContent=ok?'Copied ✓':'Copy failed';setTimeout(()=>btn.textContent=o,1800)}}
@@ -631,4 +631,7 @@ const IMAX=ic('<rect x="5" y="5" width="14" height="14" rx="2"/>'),IRES=ic('<rec
 const wmx=async()=>{try{$('#wmax').innerHTML=(await TW.isMaximized())?IRES:IMAX}catch(_){}};wmx();try{TW.onResized(()=>wmx())}catch(_){}
 document.addEventListener('keydown',async e=>{if(e.key=='F11'){e.preventDefault();try{TW.setFullscreen(!(await TW.isFullscreen()))}catch(_){}}})}
 R();
+
+/* hand cursor over a scrollbar instead of the text cursor */
+document.addEventListener('mousemove',e=>{const t=e.target;if(!t||t.tagName!='TEXTAREA')return;const on=t.scrollHeight>t.clientHeight&&e.offsetX>=t.clientWidth&&e.offsetX<=t.offsetWidth&&e.offsetY<t.clientHeight-14,c=on?'pointer':'';if(t.style.cursor!=c)t.style.cursor=c},true);
 </script></body></html>
